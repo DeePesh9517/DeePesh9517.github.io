@@ -2,7 +2,7 @@ export const profile = {
   name: "Deepesh Kothari",
   headline: "Engineering Lead & AI Architect",
   tagline:
-    "I write about production AI systems and the ideas behind them: agents, RAG, computer vision, and MLOps.",
+    "I build production AI systems and share the patterns behind them: agents, RAG, computer vision, and MLOps.",
   location: "Pune, India",
   email: "kotharideepesh2@gmail.com",
   linkedin: "https://www.linkedin.com/in/deepesh-kothari-504554119/",

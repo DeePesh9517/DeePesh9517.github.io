@@ -8,22 +8,26 @@ const posts = (await getCollection('blog')).sort(
 );
 ---
 
-<Page title="Blog" description="Notes on AI technologies, production systems and industry news.">
+<Page title="Blog" description="Writing from Deepesh Kothari on production AI systems.">
   <p class="eyebrow">Blog</p>
-  <h1>AI tech & industry notes</h1>
-  <p class="muted">Short writing on what is changing and what still matters when you ship.</p>
+  <h1>Writing</h1>
+  <p class="muted">New posts will appear here as they are published.</p>
 
-  <div class="section">
-    {
-      posts.map((post) => (
-        <a class="link-block" href={`/blog/${post.id}/`}>
-          <p class="muted">
-            <FormattedDate date={post.data.pubDate} />
-          </p>
-          <h2>{post.data.title}</h2>
-          <p class="muted">{post.data.description}</p>
-        </a>
-      ))
-    }
-  </div>
+  {
+    posts.length === 0 ? (
+      <p class="section muted">No posts yet.</p>
+    ) : (
+      <div class="section">
+        {posts.map((post) => (
+          <a class="link-block" href={`/blog/${post.id}/`}>
+            <p class="muted">
+              <FormattedDate date={post.data.pubDate} />
+            </p>
+            <h2>{post.data.title}</h2>
+            <p class="muted">{post.data.description}</p>
+          </a>
+        ))}
+      </div>
+    )
+  }
 </Page>
