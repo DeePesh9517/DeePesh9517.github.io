@@ -84,8 +84,14 @@ export const profile = {
       title: "Local semantic search",
       summary:
         "Offline-first search over your own notes: chunk, embed, and rank by meaning, with an optional API embeddings backend.",
+      description:
+        "A small Python toolkit for semantic search over local markdown and text notes. It loads documents, splits them into overlapping chunks, embeds those chunks, and stores a simple inspectable index (`vectors.npy` plus `index.json`). Search embeds the query the same way and ranks chunks by cosine similarity. The default backend runs offline with sentence-transformers. An OpenAI-compatible API backend is optional when you want hosted embeddings, and a hashing backend exists for quick smoke tests without downloading a model. This is the retrieval foundation before a full RAG stack: no chat UI, no agents, just search you can understand and extend.",
       topics: ["Retrieval", "Embeddings", "CLI"],
       repo: "https://github.com/DeePesh9517/local-semantic-search",
+      blog: {
+        title: "Local semantic search, without the jargon fog",
+        href: "/blog/local-semantic-search/",
+      },
     },
     {
       slug: "multi-agent-workflows",
