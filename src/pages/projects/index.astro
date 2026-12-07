@@ -19,6 +19,7 @@ import { profile } from '../../data/profile';
               <span class="tag">{topic}</span>
             ))}
           </div>
+          {'repo' in project && project.repo ? <p class="muted">GitHub repo linked on the project page</p> : null}
         </a>
       ))
     }

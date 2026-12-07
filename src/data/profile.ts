@@ -80,6 +80,14 @@ export const profile = {
   ],
   projects: [
     {
+      slug: "local-semantic-search",
+      title: "Local semantic search",
+      summary:
+        "Offline-first search over your own notes: chunk, embed, and rank by meaning, with an optional API embeddings backend.",
+      topics: ["Retrieval", "Embeddings", "CLI"],
+      repo: "https://github.com/DeePesh9517/local-semantic-search",
+    },
+    {
       slug: "multi-agent-workflows",
       title: "Multi-agent execution graphs",
       summary:

@@ -12,6 +12,11 @@ export function getStaticPaths() {
 const { project } = Astro.props;
 
 const details: Record<string, string[]> = {
+  'local-semantic-search': [
+    'Start offline so private notes never need an API key for day-to-day search.',
+    'Keep an optional OpenAI-compatible API backend for hosted embedding models.',
+    'Store a simple inspectable index (vectors + JSON metadata) before adding a vector database.',
+  ],
   'multi-agent-workflows': [
     'Nested agents fail when state contracts are vague. Treat every hand-off as a typed interface.',
     'Telemetry on tool calls and prompt outcomes beats guessing why an agent drifted.',
@@ -42,6 +47,9 @@ const details: Record<string, string[]> = {
   <div class="tag-row">
     {project.topics.map((topic) => <span class="tag">{topic}</span>)}
   </div>
+  {'repo' in project && project.repo && (
+    <p class="cta-row"><a class="btn" href={project.repo} target="_blank" rel="noopener noreferrer">View on GitHub</a></p>
+  )}
 
   <section class="section">
     <h2>What matters in practice</h2>
