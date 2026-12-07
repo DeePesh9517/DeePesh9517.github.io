@@ -4,14 +4,16 @@ import { profile } from '../data/profile';
 ---
 
 <Page title="About" description={profile.summary}>
-  <p class="eyebrow">About</p>
-  <h1>{profile.name}</h1>
-  <p class="lead">{profile.headline} · {profile.location}</p>
-  <p>{profile.summary}</p>
-  <p>
-    This site is knowledge-first. Project pages describe patterns and outcomes without naming clients
-    or employers. When I publish writing, it will live in the blog.
-  </p>
+  <div class="panel fade-up">
+    <p class="eyebrow">About</p>
+    <h1>{profile.name}</h1>
+    <p class="lead">{profile.headline} · {profile.location}</p>
+    <p>{profile.summary}</p>
+    <p>
+      This site is knowledge-first. Project pages describe patterns and outcomes without naming clients
+      or employers. When I publish writing, it will live in the blog.
+    </p>
+  </div>
 
   <section class="section">
     <h2>Education</h2>

@@ -45,23 +45,25 @@ const details: Record<string, string[]> = {
 ---
 
 <Page title={project.title} description={project.summary}>
-  <p class="eyebrow">Project</p>
-  <h1>{project.title}</h1>
-  <p class="lede">{project.summary}</p>
-  <div class="tag-row">
-    {project.topics.map((topic) => <span class="tag">{topic}</span>)}
+  <div class="panel fade-up">
+    <p class="eyebrow">Project</p>
+    <h1>{project.title}</h1>
+    <p class="lede">{project.summary}</p>
+    <div class="tag-row">
+      {project.topics.map((topic) => <span class="tag">{topic}</span>)}
+    </div>
   </div>
 
   {
     description && (
-      <section class="section">
+      <section class="section panel">
         <h2>About this project</h2>
         <p>{description}</p>
       </section>
     )
   }
 
-  <section class="section">
+  <section class="section panel">
     <h2>What matters in practice</h2>
     <ul>
       {(details[project.slug] ?? []).map((point) => <li>{point}</li>)}

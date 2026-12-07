@@ -4,18 +4,20 @@ import HeaderLink from './HeaderLink.astro';
 ---
 
 <header>
-  <nav>
-    <a class="brand" href="/">{SITE_TITLE}</a>
-    <div class="internal-links">
-      <HeaderLink href="/">Home</HeaderLink>
-      <HeaderLink href="/about">About</HeaderLink>
-      <HeaderLink href="/experience">Experience</HeaderLink>
-      <HeaderLink href="/projects">Projects</HeaderLink>
-      <HeaderLink href="/skills">Skills</HeaderLink>
-      <HeaderLink href="/blog">Blog</HeaderLink>
-      <HeaderLink href="/contact">Contact</HeaderLink>
-    </div>
-  </nav>
+  <div class="bar">
+    <nav>
+      <a class="brand" href="/">{SITE_TITLE}</a>
+      <div class="internal-links">
+        <HeaderLink href="/">Home</HeaderLink>
+        <HeaderLink href="/about">About</HeaderLink>
+        <HeaderLink href="/experience">Experience</HeaderLink>
+        <HeaderLink href="/projects">Projects</HeaderLink>
+        <HeaderLink href="/skills">Skills</HeaderLink>
+        <HeaderLink href="/blog">Blog</HeaderLink>
+        <HeaderLink href="/contact">Contact</HeaderLink>
+      </div>
+    </nav>
+  </div>
 </header>
 
 <style>
@@ -23,19 +25,27 @@ import HeaderLink from './HeaderLink.astro';
     position: sticky;
     top: 0;
     z-index: 20;
-    backdrop-filter: blur(10px);
-    background: rgba(238, 243, 247, 0.82);
-    border-bottom: 1px solid var(--line);
+    padding: 0.75rem 1rem 0;
+  }
+
+  .bar {
+    width: min(100%, var(--max));
+    margin: 0 auto;
+    background: var(--glass-strong);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(var(--blur)) saturate(160%);
+    -webkit-backdrop-filter: blur(var(--blur)) saturate(160%);
+    border-radius: 16px;
   }
 
   nav {
-    width: min(100% - 2rem, var(--max));
-    margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    min-height: 4rem;
+    min-height: 3.4rem;
+    padding: 0 0.85rem;
   }
 
   .brand {
@@ -43,37 +53,43 @@ import HeaderLink from './HeaderLink.astro';
     font-weight: 700;
     color: var(--ink);
     text-decoration: none;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
     white-space: nowrap;
+    font-size: 1.02rem;
   }
 
   .internal-links {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: 0.15rem 0.1rem;
+    gap: 0.1rem;
   }
 
   .internal-links :global(a) {
-    padding: 0.45rem 0.55rem;
+    padding: 0.4rem 0.5rem;
     color: var(--ink-soft);
     text-decoration: none;
     font-family: var(--font-display);
-    font-size: 0.88rem;
-    border-bottom: 2px solid transparent;
+    font-size: 0.84rem;
+    border-radius: 8px;
+    transition: background 0.22s var(--ease), color 0.22s var(--ease);
   }
 
   .internal-links :global(a.active),
   .internal-links :global(a:hover) {
     color: var(--ink);
-    border-bottom-color: var(--accent);
+    background: rgba(255, 255, 255, 0.55);
   }
 
   @media (max-width: 720px) {
+    header {
+      padding-top: 0.55rem;
+    }
+
     nav {
       flex-direction: column;
       align-items: flex-start;
-      padding: 0.85rem 0;
+      padding: 0.75rem 0.85rem;
       min-height: auto;
     }
 
