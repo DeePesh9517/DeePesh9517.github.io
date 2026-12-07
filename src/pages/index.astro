@@ -1,11 +1,6 @@
 ---
-import { getCollection } from 'astro:content';
 import Page from '../layouts/Page.astro';
 import { profile } from '../data/profile';
-
-const posts = (await getCollection('blog'))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 3);
 ---
 
 <Page>
@@ -20,23 +15,4 @@ const posts = (await getCollection('blog'))
       </p>
     </div>
   </section>
-
-  {
-    posts.length > 0 && (
-      <section class="section fade-up-delay">
-        <div class="section-head">
-          <p class="eyebrow">From the blog</p>
-          <h2>Latest writing</h2>
-        </div>
-        <div>
-          {posts.map((post) => (
-            <a class="link-block" href={`/blog/${post.id}/`}>
-              <h3>{post.data.title}</h3>
-              <p class="muted">{post.data.description}</p>
-            </a>
-          ))}
-        </div>
-      </section>
-    )
-  }
 </Page>
