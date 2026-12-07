@@ -1,0 +1,51 @@
+---
+import { profile } from '../data/profile';
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="inner">
+    <p>&copy; {year} {profile.name}</p>
+    <div class="links">
+      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href={`mailto:${profile.email}`}>Email</a>
+      <a href="/resume.pdf">Resume</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 2rem 0 3rem;
+  }
+
+  .inner {
+    width: min(100% - 2rem, var(--max));
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--muted);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    color: var(--accent);
+  }
+</style>

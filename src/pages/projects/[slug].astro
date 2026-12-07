@@ -1,0 +1,64 @@
+---
+import Page from '../../layouts/Page.astro';
+import { profile } from '../../data/profile';
+
+export function getStaticPaths() {
+  return profile.projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+
+const details: Record<string, string[]> = {
+  'multi-agent-workflows': [
+    'Nested agents fail when state contracts are vague. Treat every hand-off as a typed interface.',
+    'Telemetry on tool calls and prompt outcomes beats guessing why an agent drifted.',
+    'Determinism matters more than cleverness once users depend on the workflow.',
+  ],
+  'production-rag': [
+    'Chunking strategy is a product decision: too large loses precision, too small loses context.',
+    'Ground answers in retrieved evidence and measure faithfulness, not only fluency.',
+    'Secure connectors and access control belong in the retrieval path, not as an afterthought.',
+  ],
+  'vision-inspection': [
+    'Detection plus segmentation turns images into countable, auditable decisions.',
+    'Synthetic augmentation can expand rare classes when collection is expensive.',
+    'Keep a human review loop for edge cases until the error budget is proven.',
+  ],
+  'mlops-lifecycles': [
+    'Package training, registry, deployment and monitoring as one loop.',
+    'Measure time-to-deploy and rollback readiness the same way you measure model quality.',
+    'Production ownership includes the boring work: logs, alerts, and quiet iteration.',
+  ],
+};
+---
+
+<Page title={project.title} description={project.summary}>
+  <p class="eyebrow">Project note</p>
+  <h1>{project.title}</h1>
+  <p>{project.summary}</p>
+  <div class="tag-row">
+    {project.topics.map((topic) => <span class="tag">{topic}</span>)}
+  </div>
+
+  <section class="section">
+    <h2>What matters in practice</h2>
+    <ul>
+      {(details[project.slug] ?? []).map((point) => <li>{point}</li>)}
+    </ul>
+  </section>
+
+  <a class="btn btn-ghost" href="/projects">All projects</a>
+</Page>
+
+<style>
+  ul {
+    padding-left: 1.15rem;
+  }
+
+  li + li {
+    margin-top: 0.55rem;
+  }
+</style>

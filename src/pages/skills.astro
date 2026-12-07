@@ -1,0 +1,25 @@
+---
+import Page from '../layouts/Page.astro';
+import { profile } from '../data/profile';
+---
+
+<Page title="Skills" description="Tools and domains I use to design and operate production AI systems.">
+  <p class="eyebrow">Skills</p>
+  <h1>Tools I ship with</h1>
+  <p class="muted">Grouped by how they show up in real delivery work.</p>
+
+  <div class="section">
+    {
+      Object.entries(profile.skills).map(([group, items]) => (
+        <div class="skill-group">
+          <h2>{group}</h2>
+          <ul class="skill-list">
+            {items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</Page>

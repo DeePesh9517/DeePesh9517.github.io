@@ -1,0 +1,39 @@
+---
+import Page from '../layouts/Page.astro';
+import { profile } from '../data/profile';
+---
+
+<Page title="Experience" description="Roles and outcomes across AI, ML and engineering leadership.">
+  <p class="eyebrow">Experience</p>
+  <h1>Where the work happened</h1>
+  <p class="muted">Titles and outcomes only. Employer names are intentionally left out of this public portfolio.</p>
+
+  <div class="timeline section">
+    {
+      profile.experience.map((role) => (
+        <article class="timeline-item">
+          <h2>{role.title}</h2>
+          <p class="muted">
+            {role.period} · {role.focus}
+          </p>
+          <ul>
+            {role.bullets.map((bullet) => (
+              <li>{bullet}</li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </div>
+</Page>
+
+<style>
+  ul {
+    margin: 0.75rem 0 0;
+    padding-left: 1.15rem;
+  }
+
+  li + li {
+    margin-top: 0.45rem;
+  }
+</style>

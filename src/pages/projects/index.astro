@@ -1,0 +1,26 @@
+---
+import Page from '../../layouts/Page.astro';
+import { profile } from '../../data/profile';
+---
+
+<Page title="Projects" description="Company-agnostic knowledge notes from production AI systems.">
+  <p class="eyebrow">Projects</p>
+  <h1>Knowledge from shipping AI</h1>
+  <p class="muted">These pages focus on patterns and results, not employer or client names.</p>
+
+  <div class="section">
+    {
+      profile.projects.map((project) => (
+        <a class="link-block" href={`/projects/${project.slug}`}>
+          <h2>{project.title}</h2>
+          <p class="muted">{project.summary}</p>
+          <div class="tag-row">
+            {project.topics.map((topic) => (
+              <span class="tag">{topic}</span>
+            ))}
+          </div>
+        </a>
+      ))
+    }
+  </div>
+</Page>

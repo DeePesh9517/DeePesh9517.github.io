@@ -1,0 +1,84 @@
+---
+import { SITE_TITLE } from '../consts';
+import HeaderLink from './HeaderLink.astro';
+---
+
+<header>
+  <nav>
+    <a class="brand" href="/">{SITE_TITLE}</a>
+    <div class="internal-links">
+      <HeaderLink href="/">Home</HeaderLink>
+      <HeaderLink href="/about">About</HeaderLink>
+      <HeaderLink href="/experience">Experience</HeaderLink>
+      <HeaderLink href="/projects">Projects</HeaderLink>
+      <HeaderLink href="/skills">Skills</HeaderLink>
+      <HeaderLink href="/blog">Blog</HeaderLink>
+      <HeaderLink href="/contact">Contact</HeaderLink>
+    </div>
+  </nav>
+</header>
+
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(10px);
+    background: rgba(238, 243, 247, 0.82);
+    border-bottom: 1px solid var(--line);
+  }
+
+  nav {
+    width: min(100% - 2rem, var(--max));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4rem;
+  }
+
+  .brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .internal-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.15rem 0.1rem;
+  }
+
+  .internal-links :global(a) {
+    padding: 0.45rem 0.55rem;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    border-bottom: 2px solid transparent;
+  }
+
+  .internal-links :global(a.active),
+  .internal-links :global(a:hover) {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+
+  @media (max-width: 720px) {
+    nav {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 0.85rem 0;
+      min-height: auto;
+    }
+
+    .internal-links {
+      justify-content: flex-start;
+    }
+  }
+</style>

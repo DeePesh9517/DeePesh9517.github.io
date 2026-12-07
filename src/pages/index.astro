@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import { profile } from '../data/profile';
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+<Page>
+  <section class="hero">
+    <div class="hero-visual" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="eyebrow">Portfolio & AI notes</p>
+      <h1>{profile.name}</h1>
+      <p>
+        {profile.headline}. I build production AI systems and write about the ideas behind them —
+        agents, RAG, computer vision, MLOps, and what is changing in the industry.
+      </p>
+      <div class="cta-row">
+        <a class="btn" href="/blog">Read the blog</a>
+        <a class="btn btn-ghost" href="/projects">Browse projects</a>
+        <a class="btn btn-ghost" href="/resume.pdf">Download resume</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fade-up">
+    <div class="section-head">
+      <p class="eyebrow">Knowledge focus</p>
+      <h2>Selected work themes</h2>
+      <p class="muted">Company-agnostic write-ups on systems I have designed and shipped.</p>
+    </div>
+    <div>
+      {
+        profile.projects.map((project) => (
+          <a class="link-block" href={`/projects/${project.slug}`}>
+            <h3>{project.title}</h3>
+            <p class="muted">{project.summary}</p>
+            <div class="tag-row">
+              {project.topics.map((topic) => (
+                <span class="tag">{topic}</span>
+              ))}
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section fade-up-delay">
+    <div class="section-head">
+      <p class="eyebrow">From the blog</p>
+      <h2>Latest notes on AI tech</h2>
+    </div>
+    <div>
+      {
+        posts.map((post) => (
+          <a class="link-block" href={`/blog/${post.id}/`}>
+            <h3>{post.data.title}</h3>
+            <p class="muted">{post.data.description}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Page>

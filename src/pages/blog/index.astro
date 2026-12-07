@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import FormattedDate from '../../components/FormattedDate.astro';
+import Page from '../../layouts/Page.astro';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<Page title="Blog" description="Notes on AI technologies, production systems and industry news.">
+  <p class="eyebrow">Blog</p>
+  <h1>AI tech & industry notes</h1>
+  <p class="muted">Short writing on what is changing and what still matters when you ship.</p>
+
+  <div class="section">
+    {
+      posts.map((post) => (
+        <a class="link-block" href={`/blog/${post.id}/`}>
+          <p class="muted">
+            <FormattedDate date={post.data.pubDate} />
+          </p>
+          <h2>{post.data.title}</h2>
+          <p class="muted">{post.data.description}</p>
+        </a>
+      ))
+    }
+  </div>
+</Page>
