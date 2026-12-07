@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
@@ -8,7 +9,7 @@ import { SITE_TITLE } from '../consts';
 
 type Props = CollectionEntry<'blog'>['data'];
 
-const { title, description, pubDate, updatedDate } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 ---
 
 <html lang="en">
@@ -33,6 +34,13 @@ const { title, description, pubDate, updatedDate } = Astro.props;
         </div>
         <h1>{title}</h1>
         <p class="lede">{description}</p>
+        {
+          heroImage && (
+            <div class="hero-image">
+              <Image src={heroImage} alt="" widths={[720, 1080]} sizes="(max-width: 720px) 100vw, 720px" />
+            </div>
+          )
+        }
         <slot />
         <p class="back"><a href="/blog">← All posts</a></p>
       </article>
@@ -58,11 +66,57 @@ const { title, description, pubDate, updatedDate } = Astro.props;
     margin-bottom: 1.75rem;
   }
 
+  .hero-image {
+    margin: 0 0 1.75rem;
+  }
+
+  .hero-image :global(img) {
+    width: 100%;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+  }
+
   .back {
     margin-top: 2.5rem;
   }
 
   .prose :global(h2) {
     margin-top: 2rem;
+  }
+
+  .prose :global(img) {
+    width: 100%;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    margin: 1rem 0 1.4rem;
+  }
+
+  .prose :global(pre) {
+    background: #102a43;
+    color: #eef3f7;
+    padding: 1rem 1.1rem;
+    border-radius: 12px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .prose :global(code) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.92em;
+  }
+
+  .prose :global(:not(pre) > code) {
+    background: rgba(15, 118, 110, 0.1);
+    padding: 0.12rem 0.35rem;
+    border-radius: 6px;
+  }
+
+  .prose :global(sup) {
+    font-size: 0.75em;
+  }
+
+  .prose :global(ol) {
+    padding-left: 1.2rem;
   }
 </style>
