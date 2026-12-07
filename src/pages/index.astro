@@ -21,29 +21,6 @@ const posts = (await getCollection('blog'))
     </div>
   </section>
 
-  <section class="section fade-up">
-    <div class="section-head">
-      <p class="eyebrow">Knowledge focus</p>
-      <h2>Selected work themes</h2>
-      <p class="muted">Company-agnostic write-ups on systems I have designed and shipped.</p>
-    </div>
-    <div>
-      {
-        profile.projects.map((project) => (
-          <a class="link-block" href={`/projects/${project.slug}`}>
-            <h3>{project.title}</h3>
-            <p class="muted">{project.summary}</p>
-            <div class="tag-row">
-              {project.topics.map((topic) => (
-                <span class="tag">{topic}</span>
-              ))}
-            </div>
-          </a>
-        ))
-      }
-    </div>
-  </section>
-
   {
     posts.length > 0 && (
       <section class="section fade-up-delay">
