@@ -1,16 +1,25 @@
 # deepesh9517.github.io
 
-Personal portfolio and AI blog for Deepesh Kothari.
+Personal portfolio and AI blog for [Deepesh Kothari](https://deepesh9517.github.io).
 
 ## Local development
 
 ```bash
 npm install
-npm run dev
+npm run dev -- --host 127.0.0.1 --port 4325
 ```
 
-## Deploy
+## Publish
 
-Pushes to `main` build with GitHub Actions and publish to GitHub Pages at https://deepesh9517.github.io
+The live site is the static build committed to the repo root (and `docs/`) so GitHub Pages can serve it from `main`.
 
-In the repo: **Settings → Pages → Source: GitHub Actions**.
+After content changes:
+
+```bash
+npm run build
+cp -a dist/. docs/
+cp -a dist/. ./
+git add -A && git commit -m "Update site" && git push
+```
+
+Optional cleaner setup later: in **Settings → Pages**, set Source to **GitHub Actions**. Then the workflow in `.github/workflows/deploy.yml` can deploy `dist/` automatically and you can stop committing the build output.
