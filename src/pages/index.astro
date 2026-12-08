@@ -1,6 +1,7 @@
 ---
 import ContactDetails from '../components/ContactDetails.astro';
 import ExperienceTimeline from '../components/ExperienceTimeline.astro';
+import ProjectsPanel from '../components/ProjectsPanel.astro';
 import Page from '../layouts/Page.astro';
 import { profile } from '../data/profile';
 ---
@@ -42,10 +43,34 @@ import { profile } from '../data/profile';
     </div>
   </section>
 
-  <ExperienceTimeline />
+  <div class="home-columns">
+    <div class="home-col">
+      <ExperienceTimeline />
+    </div>
+    <div class="home-col">
+      <ProjectsPanel />
+    </div>
+  </div>
 </Page>
 
 <style>
+  .home-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+    align-items: start;
+  }
+
+  .home-col {
+    min-width: 0;
+  }
+
+  .home-col :global(.experience-timeline),
+  .home-col :global(.projects-panel) {
+    margin-top: 0;
+  }
+
   .hero-card {
     position: relative;
     z-index: 1;
@@ -126,6 +151,10 @@ import { profile } from '../data/profile';
     .hero-card {
       grid-template-columns: 1fr;
       padding: 1.15rem;
+    }
+
+    .home-columns {
+      grid-template-columns: 1fr;
     }
   }
 </style>
