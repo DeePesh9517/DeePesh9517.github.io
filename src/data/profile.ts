@@ -429,4 +429,38 @@ export const profile = {
       ],
     },
   ],
+  achievements: [
+    {
+      title: "Best Performer Award",
+      org: "ACL Digital",
+      period: "July 2026",
+      type: "Recognition",
+      detail:
+        "Recognized for delivery impact on enterprise Copilot, RAG, and multi-agent automation initiatives.",
+    },
+    {
+      title: "Technical author",
+      org: "ACL Digital",
+      period: "2025 – 2026",
+      type: "Publishing",
+      detail:
+        "Published two engineering blogs on the ACL Digital corporate website covering production AI systems and delivery patterns.",
+    },
+    {
+      title: "Internal AI hackathon lead",
+      org: "ACL Digital",
+      period: "2025",
+      type: "Leadership",
+      detail:
+        "Led a corporate hackathon for 30+ engineers focused on rapid AI prototyping and cross-functional technical innovation.",
+    },
+    {
+      title: "PG Diploma in Machine Learning & AI",
+      org: "IIIT Bangalore",
+      period: "2018 – 2019",
+      type: "Education",
+      detail:
+        "Completed a postgraduate diploma focused on applied machine learning and artificial intelligence.",
+    },
+  ],
 } as const;

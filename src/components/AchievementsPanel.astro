@@ -1,0 +1,126 @@
+---
+import { profile } from '../data/profile';
+
+const achievements = profile.achievements;
+---
+
+<section class="achievements-panel fade-up" aria-labelledby="achievements-heading">
+  <div class="section-head">
+    <p class="eyebrow">Milestones</p>
+    <h2 id="achievements-heading">Achievements</h2>
+    <p class="muted">Recognition, publishing, leadership, and learning highlights.</p>
+  </div>
+
+  <div class="achievement-grid">
+    {
+      achievements.map((item) => (
+        <article class="achievement-card">
+          <p class="type">{item.type}</p>
+          <h3>{item.title}</h3>
+          <p class="meta">
+            {item.org}
+            <span class="sep" aria-hidden="true">·</span>
+            {item.period}
+          </p>
+          <p class="detail">{item.detail}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .achievements-panel {
+    margin-top: 1.25rem;
+    padding: 1.35rem 1.45rem 1.5rem;
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.18));
+    border: 1px solid var(--glass-border-strong);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    border-radius: var(--radius);
+  }
+
+  .section-head {
+    margin-bottom: 1.15rem;
+  }
+
+  .section-head .muted {
+    margin-bottom: 0;
+  }
+
+  .achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .achievement-card {
+    padding: 1rem 1.05rem;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.16));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+  }
+
+  .achievement-card:hover {
+    transform: translateY(-1px);
+    border-color: rgba(13, 115, 119, 0.35);
+  }
+
+  .type {
+    display: inline-block;
+    margin: 0 0 0.55rem;
+    padding: 0.22rem 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: linear-gradient(145deg, rgba(13, 115, 119, 0.14), rgba(255, 255, 255, 0.45));
+    border: 1px solid rgba(13, 115, 119, 0.2);
+    border-radius: 8px;
+  }
+
+  .achievement-card h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.02rem;
+  }
+
+  .meta {
+    margin: 0 0 0.65rem;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .sep {
+    margin: 0 0.35rem;
+    opacity: 0.7;
+  }
+
+  .detail {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.94rem;
+  }
+
+  @media (max-width: 1000px) {
+    .achievement-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .achievement-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
