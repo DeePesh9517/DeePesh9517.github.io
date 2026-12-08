@@ -1,0 +1,317 @@
+---
+import { profile } from '../data/profile';
+
+const roles = profile.experience;
+---
+
+<section class="experience-timeline fade-up" aria-labelledby="experience-heading">
+  <div class="section-head">
+    <p class="eyebrow">Career path</p>
+    <h2 id="experience-heading">Experience</h2>
+    <p class="muted">Click a role to open the details.</p>
+  </div>
+
+  <ol class="timeline-track">
+    {
+      roles.map((role, index) => (
+        <li class="timeline-node">
+          <button
+            type="button"
+            class="timeline-marker"
+            data-experience-open={index}
+            aria-haspopup="dialog"
+            aria-controls="experience-overlay"
+          >
+            <span class="dot" aria-hidden="true" />
+            <span class="meta">
+              <span class="period">{role.period}</span>
+              <span class="title">{role.title}</span>
+              <span class="focus">{role.focus}</span>
+            </span>
+          </button>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<div
+  id="experience-overlay"
+  class="overlay"
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="experience-overlay-title"
+>
+  <div class="overlay-backdrop" data-experience-close tabindex="-1"></div>
+  <div class="overlay-card" role="document">
+    <button type="button" class="overlay-close" data-experience-close aria-label="Close experience details">
+      <span aria-hidden="true">×</span>
+    </button>
+    <p class="eyebrow">Experience</p>
+    <h3 id="experience-overlay-title"></h3>
+    {
+      roles.map((role, index) => (
+        <article class="overlay-panel" data-experience-panel={index} hidden>
+          <p class="period">{role.period}</p>
+          <p class="focus">{role.focus}</p>
+          <ul>
+            {role.bullets.map((bullet) => (
+              <li>{bullet}</li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .experience-timeline {
+    margin-top: 2.5rem;
+    padding: 1.35rem 1.45rem 1.5rem;
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.18));
+    border: 1px solid var(--glass-border-strong);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    border-radius: var(--radius);
+  }
+
+  .section-head {
+    margin-bottom: 1.35rem;
+  }
+
+  .section-head .muted {
+    margin-bottom: 0;
+  }
+
+  .timeline-track {
+    list-style: none;
+    margin: 0;
+    padding: 0.25rem 0 0.25rem 0.85rem;
+    border-left: 2px solid rgba(13, 115, 119, 0.28);
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .timeline-node {
+    position: relative;
+  }
+
+  .timeline-marker {
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.9rem;
+    align-items: start;
+    text-align: left;
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+    padding: 0.85rem 1rem;
+    margin-left: -1.45rem;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0.14));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease);
+  }
+
+  .timeline-marker:hover,
+  .timeline-marker:focus-visible {
+    transform: translateY(-1px);
+    border-color: rgba(13, 115, 119, 0.4);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.22));
+    outline: none;
+  }
+
+  .dot {
+    width: 0.85rem;
+    height: 0.85rem;
+    margin-top: 0.35rem;
+    border-radius: 50%;
+    background: linear-gradient(145deg, rgba(13, 115, 119, 0.75), rgba(13, 115, 119, 0.35));
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    box-shadow: 0 0 0 4px rgba(13, 115, 119, 0.12);
+    flex-shrink: 0;
+  }
+
+  .meta {
+    display: grid;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .period {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .focus {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    margin: 0;
+  }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+  }
+
+  .overlay[hidden] {
+    display: none;
+  }
+
+  .overlay-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(21, 37, 54, 0.35);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .overlay-card {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 34rem);
+    max-height: min(82vh, 40rem);
+    overflow: auto;
+    padding: 1.4rem 1.4rem 1.5rem;
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.28));
+    border: 1px solid var(--glass-border-strong);
+    box-shadow: 0 18px 48px rgba(21, 37, 54, 0.18), var(--glass-highlight);
+    backdrop-filter: blur(28px) saturate(175%);
+    -webkit-backdrop-filter: blur(28px) saturate(175%);
+    border-radius: var(--radius);
+    animation: rise 0.35s var(--ease) both;
+  }
+
+  .overlay-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.2));
+    color: var(--ink);
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: var(--glass-highlight);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .overlay-close:hover,
+  .overlay-close:focus-visible {
+    border-color: rgba(13, 115, 119, 0.4);
+    outline: none;
+  }
+
+  #experience-overlay-title {
+    margin: 0 2rem 0.75rem 0;
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+  }
+
+  .overlay-panel .period {
+    margin-bottom: 0.35rem;
+  }
+
+  .overlay-panel .focus {
+    margin-bottom: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .overlay-panel ul {
+    margin: 0;
+    padding-left: 1.15rem;
+  }
+
+  .overlay-panel li + li {
+    margin-top: 0.55rem;
+  }
+
+  .overlay-panel[hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  function initExperienceOverlay() {
+    const overlay = document.getElementById('experience-overlay');
+    if (!overlay || overlay.dataset.ready === 'true') return;
+    overlay.dataset.ready = 'true';
+
+    const panels = Array.from(overlay.querySelectorAll('[data-experience-panel]'));
+    const openers = Array.from(document.querySelectorAll('[data-experience-open]'));
+    const closers = Array.from(overlay.querySelectorAll('[data-experience-close]'));
+    let lastFocus = null;
+
+    const title = overlay.querySelector('#experience-overlay-title');
+    const titles = openers.map((opener) => {
+      const metaTitle = opener.querySelector('.title');
+      return metaTitle?.textContent?.trim() || 'Experience';
+    });
+
+    function openPanel(index) {
+      panels.forEach((panel) => {
+        panel.hidden = panel.getAttribute('data-experience-panel') !== String(index);
+      });
+      if (title) title.textContent = titles[Number(index)] || 'Experience';
+      lastFocus = document.activeElement;
+      overlay.hidden = false;
+      document.body.style.overflow = 'hidden';
+      const closeBtn = overlay.querySelector('.overlay-close');
+      if (closeBtn instanceof HTMLElement) closeBtn.focus();
+    }
+
+    function closeOverlay() {
+      overlay.hidden = true;
+      document.body.style.overflow = '';
+      panels.forEach((panel) => {
+        panel.hidden = true;
+      });
+      if (lastFocus instanceof HTMLElement) lastFocus.focus();
+    }
+
+    openers.forEach((opener) => {
+      opener.addEventListener('click', () => {
+        openPanel(opener.getAttribute('data-experience-open') || '0');
+      });
+    });
+
+    closers.forEach((closer) => {
+      closer.addEventListener('click', closeOverlay);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !overlay.hidden) closeOverlay();
+    });
+  }
+
+  initExperienceOverlay();
+  document.addEventListener('astro:page-load', initExperienceOverlay);
+</script>
