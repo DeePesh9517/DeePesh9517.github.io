@@ -14,13 +14,17 @@ const groups = roles.reduce<
   }
   return acc;
 }, []);
+
+function emphasize(text: string) {
+  return text.replace(/(\d[\d,]*(?:\.\d+)?%|\b\d+x\b|\b\d[\d,]*\+)/gi, '<strong>$1</strong>');
+}
 ---
 
 <Page title="Experience" description="Roles and outcomes across AI, ML and engineering leadership.">
   <div class="panel fade-up">
     <p class="eyebrow">Experience</p>
     <h1>Where the work happened</h1>
-    <p class="muted">Roles grouped by company, with outcomes from each position.</p>
+    <p class="muted">Roles grouped by company, with highlighted outcomes from each position.</p>
   </div>
 
   <div class="section company-stack">
@@ -33,14 +37,42 @@ const groups = roles.reduce<
           </div>
           <div class="role-stack">
             {group.items.map((role, index) => (
-              <article class:list={['timeline-item', { nested: index > 0 }]}>
+              <article class:list={['role-card', { nested: index > 0 }]}>
                 <h3>{role.title}</h3>
-                <p class="muted">
-                  {role.period} · {role.focus}
-                </p>
+                <div class="fact-row">
+                  <div class="fact">
+                    <span class="fact-label">Period</span>
+                    <span class="fact-value">{role.period}</span>
+                  </div>
+                  <div class="fact">
+                    <span class="fact-label">Location</span>
+                    <span class="fact-value">{role.location}</span>
+                  </div>
+                  <div class="fact">
+                    <span class="fact-label">Focus</span>
+                    <span class="fact-value">{role.focus}</span>
+                  </div>
+                </div>
+                <p class="summary" set:html={emphasize(role.summary)} />
+                <h4>Key results</h4>
+                <dl class="metric-grid">
+                  {role.highlights.map((item) => (
+                    <div class="metric">
+                      <dt>{item.label}</dt>
+                      <dd>{item.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <h4>Tools & stack</h4>
+                <div class="tag-row">
+                  {role.tools.map((tool) => (
+                    <span class="tag">{tool}</span>
+                  ))}
+                </div>
+                <h4>Impact details</h4>
                 <ul>
                   {role.bullets.map((bullet) => (
-                    <li>{bullet}</li>
+                    <li set:html={emphasize(bullet)} />
                   ))}
                 </ul>
               </article>
@@ -81,7 +113,14 @@ const groups = roles.reduce<
 
   .role-stack {
     display: grid;
-    gap: 0.75rem;
+    gap: 0.85rem;
+  }
+
+  .role-card {
+    padding: 1rem 1.05rem;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.18));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
   }
 
   .nested {
@@ -89,8 +128,94 @@ const groups = roles.reduce<
     border-left: 2px dashed rgba(13, 115, 119, 0.25);
   }
 
+  .fact-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin: 0.75rem 0 0.9rem;
+  }
+
+  .fact {
+    padding: 0.6rem 0.7rem;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+  }
+
+  .fact-label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 0.15rem;
+  }
+
+  .fact-value {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .summary {
+    color: var(--ink-soft);
+  }
+
+  .summary :global(strong),
+  ul :global(strong) {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  h4 {
+    margin: 0.85rem 0 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  .metric {
+    padding: 0.7rem 0.55rem;
+    text-align: center;
+    background: linear-gradient(145deg, rgba(13, 115, 119, 0.14), rgba(255, 255, 255, 0.55));
+    border: 1px solid rgba(13, 115, 119, 0.22);
+    border-radius: 10px;
+  }
+
+  .metric dt {
+    margin: 0 0 0.2rem;
+    font-family: var(--font-display);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .metric dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
   ul {
-    margin: 0.75rem 0 0;
+    margin: 0.55rem 0 0;
     padding-left: 1.15rem;
   }
 
@@ -98,7 +223,12 @@ const groups = roles.reduce<
     margin-top: 0.45rem;
   }
 
-  @media (max-width: 700px) {
+  @media (max-width: 800px) {
+    .fact-row,
+    .metric-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .nested {
       margin-left: 0.75rem;
     }
