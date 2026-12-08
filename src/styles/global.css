@@ -2,31 +2,34 @@
   color-scheme: dark;
   --ink: #e8eef4;
   --ink-soft: #b4c2d0;
-  --paper: #0d141c;
+  --paper: #0b1017;
   --muted: #8b9aab;
   --accent: #3ecfc8;
   --accent-deep: #1a9a94;
-  --accent-soft: rgba(62, 207, 200, 0.16);
+  --accent-soft: rgba(62, 207, 200, 0.14);
   --line: rgba(232, 238, 244, 0.1);
-  --glass: rgba(255, 255, 255, 0.06);
-  --glass-strong: rgba(255, 255, 255, 0.11);
-  --glass-tint: rgba(62, 207, 200, 0.12);
-  --glass-border: rgba(255, 255, 255, 0.12);
-  --glass-border-strong: rgba(255, 255, 255, 0.2);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  --glass-shadow: 0 10px 32px rgba(0, 0, 0, 0.38), var(--glass-highlight);
-  --surface-panel: linear-gradient(150deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
-  --surface-card: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
-  --surface-card-hover: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
-  --surface-chip: linear-gradient(145deg, rgba(62, 207, 200, 0.16), rgba(255, 255, 255, 0.05));
-  --surface-modal: linear-gradient(150deg, rgba(22, 32, 44, 0.98), rgba(14, 22, 32, 0.97));
-  --surface-logo: rgba(248, 250, 252, 0.96);
-  --scrim: rgba(4, 8, 14, 0.72);
+  --border: #2a3544;
+  --border-strong: #3a4758;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --surface-panel: #151c27;
+  --surface-card: #1a2330;
+  --surface-card-hover: #212b3a;
+  --surface-chip: #1c2c30;
+  --surface-modal: #151c27;
+  --surface-logo: #f4f7fa;
+  --scrim: rgba(4, 8, 14, 0.78);
   --divider: rgba(232, 238, 244, 0.08);
   --star-empty: rgba(232, 238, 244, 0.22);
-  --radius: 18px;
-  --radius-sm: 12px;
-  --blur: 22px;
+  /* Keep legacy aliases so older class names keep resolving */
+  --glass: var(--surface-card);
+  --glass-strong: var(--surface-panel);
+  --glass-tint: var(--accent-soft);
+  --glass-border: var(--border);
+  --glass-border-strong: var(--border-strong);
+  --glass-highlight: none;
+  --glass-shadow: var(--shadow);
+  --radius: 14px;
+  --radius-sm: 10px;
   --font-body: var(--font-atkinson), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --font-display: var(--font-atkinson), "Iowan Old Style", Georgia, serif;
   --max: 1040px;
@@ -45,13 +48,11 @@ body {
   margin: 0;
   font-family: var(--font-body);
   color: var(--ink);
-  background-color: #0d141c;
+  background-color: var(--paper);
   background-image:
-    radial-gradient(circle at 12% 18%, rgba(45, 170, 164, 0.22), transparent 28%),
-    radial-gradient(circle at 88% 12%, rgba(74, 110, 145, 0.2), transparent 30%),
-    radial-gradient(circle at 72% 78%, rgba(45, 170, 164, 0.12), transparent 34%),
-    radial-gradient(circle at 22% 86%, rgba(70, 100, 130, 0.16), transparent 32%),
-    linear-gradient(155deg, #101820 0%, #0c1219 45%, #090e14 100%);
+    radial-gradient(ellipse at 15% 0%, rgba(45, 140, 136, 0.12), transparent 42%),
+    radial-gradient(ellipse at 90% 10%, rgba(60, 90, 130, 0.1), transparent 40%),
+    linear-gradient(180deg, #0e141d 0%, #0b1017 55%, #090d13 100%);
   background-attachment: fixed;
   line-height: 1.65;
   font-size: 1.05rem;
@@ -60,21 +61,6 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background:
-    linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.04) 38%, transparent 62%),
-    repeating-linear-gradient(
-      -18deg,
-      transparent 0 14px,
-      rgba(255, 255, 255, 0.015) 14px 15px
-    );
 }
 
 img {
@@ -144,10 +130,8 @@ p {
 
 .glass {
   background: var(--surface-panel);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(var(--blur)) saturate(160%);
-  -webkit-backdrop-filter: blur(var(--blur)) saturate(160%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
   border-radius: var(--radius);
 }
 
@@ -157,31 +141,29 @@ p {
   gap: 0.45rem;
   padding: 0.7rem 1.15rem;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(62, 207, 200, 0.4);
-  background: linear-gradient(145deg, rgba(62, 207, 200, 0.38), rgba(26, 154, 148, 0.28));
+  border: 1px solid rgba(62, 207, 200, 0.45);
+  background: #1f6f6b;
   color: #f4fbfb;
   text-decoration: none;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.92rem;
-  box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: var(--shadow);
   transition: transform 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease),
     border-color 0.25s var(--ease);
 }
 
 .btn:hover {
-  background: linear-gradient(145deg, rgba(62, 207, 200, 0.5), rgba(26, 154, 148, 0.38));
+  background: #24837e;
   color: #f4fbfb;
-  border-color: rgba(62, 207, 200, 0.55);
+  border-color: rgba(62, 207, 200, 0.65);
   transform: translateY(-1px);
 }
 
 .btn-ghost {
   background: var(--surface-card);
   color: var(--ink);
-  border-color: var(--glass-border-strong);
+  border-color: var(--border-strong);
 }
 
 .btn-ghost:hover {
@@ -225,10 +207,8 @@ p {
   text-decoration: none;
   color: inherit;
   background: var(--surface-panel);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(var(--blur)) saturate(160%);
-  -webkit-backdrop-filter: blur(var(--blur)) saturate(160%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
   border-radius: var(--radius);
   transition: transform 0.28s var(--ease), border-color 0.28s var(--ease), background 0.28s var(--ease);
 }
@@ -257,11 +237,8 @@ p {
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ink-soft);
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--border);
   background: var(--surface-card);
-  box-shadow: var(--glass-highlight);
-  backdrop-filter: blur(10px) saturate(150%);
-  -webkit-backdrop-filter: blur(10px) saturate(150%);
   padding: 0.22rem 0.55rem;
   border-radius: 8px;
 }
@@ -274,22 +251,18 @@ p {
 .timeline-item {
   padding: 1rem 1.15rem;
   background: var(--surface-panel);
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(18px) saturate(155%);
-  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  box-shadow: var(--shadow);
 }
 
 .skill-group {
   padding: 1.05rem 1.15rem;
   margin-bottom: 0.75rem;
   background: var(--surface-panel);
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(var(--blur)) saturate(160%);
-  -webkit-backdrop-filter: blur(var(--blur)) saturate(160%);
+  box-shadow: var(--shadow);
 }
 
 .skill-group:last-child {
@@ -309,10 +282,7 @@ p {
   font-family: var(--font-display);
   font-size: 0.86rem;
   background: var(--surface-card);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-highlight);
-  backdrop-filter: blur(10px) saturate(150%);
-  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  border: 1px solid var(--border);
   padding: 0.28rem 0.6rem;
   border-radius: 8px;
 }
@@ -344,9 +314,8 @@ p {
   pointer-events: none;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 40% 40%, rgba(62, 207, 200, 0.28), transparent 56%),
-    radial-gradient(circle at 70% 65%, rgba(90, 122, 150, 0.22), transparent 55%);
-  filter: blur(0.5px);
+    radial-gradient(circle at 40% 40%, rgba(62, 207, 200, 0.16), transparent 56%),
+    radial-gradient(circle at 70% 65%, rgba(90, 122, 150, 0.12), transparent 55%);
   animation: drift 14s ease-in-out infinite alternate;
 }
 
@@ -354,12 +323,8 @@ p {
 .hero-visual::after {
   content: "";
   position: absolute;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(62, 207, 200, 0.16);
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: var(--glass-highlight);
 }
 
 .hero-visual::before {
@@ -368,17 +333,15 @@ p {
 
 .hero-visual::after {
   inset: 28%;
-  border-color: rgba(62, 207, 200, 0.28);
+  border-color: rgba(62, 207, 200, 0.22);
   animation: drift 10s ease-in-out infinite alternate-reverse;
 }
 
 .panel {
   padding: 1.35rem 1.45rem;
   background: var(--surface-panel);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(var(--blur)) saturate(160%);
-  -webkit-backdrop-filter: blur(var(--blur)) saturate(160%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
   border-radius: var(--radius);
 }
 
@@ -427,7 +390,7 @@ p {
   .hero-visual {
     width: min(70vw, 280px);
     height: min(70vw, 280px);
-    opacity: 0.85;
+    opacity: 0.75;
   }
 }
 
