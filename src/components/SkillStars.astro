@@ -1,0 +1,37 @@
+---
+interface Props {
+  level: number;
+  label: string;
+  max?: number;
+}
+
+const { level, label, max = 5 } = Astro.props;
+const clamped = Math.max(0, Math.min(max, level));
+---
+
+<span class="stars" role="img" aria-label={`${label}: ${clamped} out of ${max} stars`}>
+  {
+    Array.from({ length: max }, (_, index) => (
+      <span class:list={['star', { filled: index < clamped }]} aria-hidden="true">
+        ★
+      </span>
+    ))
+  }
+</span>
+
+<style>
+  .stars {
+    display: inline-flex;
+    gap: 0.08rem;
+    line-height: 1;
+  }
+
+  .star {
+    color: rgba(21, 37, 54, 0.18);
+    font-size: 0.95rem;
+  }
+
+  .star.filled {
+    color: var(--accent);
+  }
+</style>

@@ -12,10 +12,40 @@ export const profile = {
   summary:
     "Engineering Lead and AI Architect with 8+ years driving end-to-end ML lifecycles and 6+ years designing Generative AI and Computer Vision systems. I focus on multi-agent workflows, RAG pipelines, and the operational discipline that keeps models useful after launch.",
   skills: {
-    "Programming & data": ["Python", "JavaScript", "SQL", "MySQL", "MongoDB", "Neo4j", "Vector databases"],
-    "Generative AI": ["RAG pipelines", "Multi-agent workflows", "LangChain", "Azure OpenAI", "Prompt engineering", "Fine-tuning"],
-    "Computer vision & ML": ["PyTorch", "TensorFlow", "OpenCV", "CNNs", "RetinaNet", "Segment Anything"],
-    "Cloud & MLOps": ["Azure", "AWS", "GCP", "Databricks", "MLflow", "Docker", "CI/CD"],
+    "Programming & data": [
+      { name: "Python", level: 5 },
+      { name: "JavaScript", level: 3 },
+      { name: "SQL", level: 4 },
+      { name: "MySQL", level: 4 },
+      { name: "MongoDB", level: 3 },
+      { name: "Neo4j", level: 3 },
+      { name: "Vector databases", level: 4 },
+    ],
+    "Generative AI": [
+      { name: "RAG pipelines", level: 5 },
+      { name: "Multi-agent workflows", level: 5 },
+      { name: "LangChain", level: 4 },
+      { name: "Azure OpenAI", level: 5 },
+      { name: "Prompt engineering", level: 5 },
+      { name: "Fine-tuning", level: 4 },
+    ],
+    "Computer vision & ML": [
+      { name: "PyTorch", level: 5 },
+      { name: "TensorFlow", level: 4 },
+      { name: "OpenCV", level: 4 },
+      { name: "CNNs", level: 4 },
+      { name: "RetinaNet", level: 4 },
+      { name: "Segment Anything", level: 4 },
+    ],
+    "Cloud & MLOps": [
+      { name: "Azure", level: 5 },
+      { name: "AWS", level: 3 },
+      { name: "GCP", level: 3 },
+      { name: "Databricks", level: 4 },
+      { name: "MLflow", level: 4 },
+      { name: "Docker", level: 4 },
+      { name: "CI/CD", level: 4 },
+    ],
   },
   experience: [
     {

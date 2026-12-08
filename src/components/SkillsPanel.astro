@@ -1,0 +1,106 @@
+---
+import SkillStars from './SkillStars.astro';
+import { profile } from '../data/profile';
+
+const groups = Object.entries(profile.skills);
+---
+
+<section class="skills-panel fade-up" aria-labelledby="skills-heading">
+  <div class="section-head">
+    <p class="eyebrow">Capabilities</p>
+    <h2 id="skills-heading">Skills</h2>
+    <p class="muted">Grouped by delivery area. Stars show relative experience.</p>
+  </div>
+
+  <div class="skill-grid">
+    {
+      groups.map(([group, items]) => (
+        <article class="skill-card">
+          <h3>{group}</h3>
+          <ul class="skill-rows">
+            {items.map((item) => (
+              <li>
+                <span class="name">{item.name}</span>
+                <SkillStars level={item.level} label={item.name} />
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .skills-panel {
+    margin-top: 1.25rem;
+    padding: 1.35rem 1.45rem 1.5rem;
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.18));
+    border: 1px solid var(--glass-border-strong);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    border-radius: var(--radius);
+  }
+
+  .section-head {
+    margin-bottom: 1.15rem;
+  }
+
+  .section-head .muted {
+    margin-bottom: 0;
+  }
+
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .skill-card {
+    padding: 1rem 1.05rem;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.16));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+  }
+
+  .skill-card h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.02rem;
+  }
+
+  .skill-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .skill-rows li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.45rem 0.55rem;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.14));
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+  }
+
+  .name {
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  @media (max-width: 800px) {
+    .skill-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

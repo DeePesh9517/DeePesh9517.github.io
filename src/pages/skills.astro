@@ -1,5 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
+import SkillStars from '../components/SkillStars.astro';
 import { profile } from '../data/profile';
 ---
 
@@ -7,17 +8,20 @@ import { profile } from '../data/profile';
   <div class="panel fade-up">
     <p class="eyebrow">Skills</p>
     <h1>Tools I ship with</h1>
-    <p class="muted">Grouped by how they show up in real delivery work.</p>
+    <p class="muted">Grouped by how they show up in real delivery work. Stars show relative experience.</p>
   </div>
 
-  <div class="section">
+  <div class="section skill-page-grid">
     {
       Object.entries(profile.skills).map(([group, items]) => (
         <div class="skill-group">
           <h2>{group}</h2>
           <ul class="skill-list">
             {items.map((item) => (
-              <li>{item}</li>
+              <li>
+                <span>{item.name}</span>
+                <SkillStars level={item.level} label={item.name} />
+              </li>
             ))}
           </ul>
         </div>
@@ -25,3 +29,22 @@ import { profile } from '../data/profile';
     }
   </div>
 </Page>
+
+<style>
+  .skill-page-grid {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .skill-list {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .skill-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+</style>
