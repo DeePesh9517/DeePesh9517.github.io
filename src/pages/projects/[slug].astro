@@ -18,12 +18,24 @@ const repo = 'repo' in project ? project.repo : undefined;
 <Page title={project.title} description={project.summary}>
   <div class="panel fade-up">
     <p class="eyebrow">Project</p>
+    <p class="status">{project.status}</p>
     <h1>{project.title}</h1>
     <p class="lede">{project.summary}</p>
     <div class="tag-row">
       {project.topics.map((topic) => <span class="tag">{topic}</span>)}
     </div>
   </div>
+
+  <section class="section grid-2">
+    <div class="panel">
+      <h2>Problem</h2>
+      <p>{project.problem}</p>
+    </div>
+    <div class="panel">
+      <h2>Approach</h2>
+      <p>{project.approach}</p>
+    </div>
+  </section>
 
   <section class="section panel">
     <h2>Key details</h2>
@@ -39,14 +51,28 @@ const repo = 'repo' in project ? project.repo : undefined;
     </dl>
   </section>
 
+  <section class="section panel">
+    <h2>Stack</h2>
+    <div class="tag-row">
+      {project.stack.map((item) => <span class="tag">{item}</span>)}
+    </div>
+  </section>
+
   {
     description && (
       <section class="section panel">
-        <h2>About this project</h2>
+        <h2>Project details</h2>
         <p>{description}</p>
       </section>
     )
   }
+
+  <section class="section panel">
+    <h2>What it covers</h2>
+    <ul>
+      {project.features.map((point) => <li>{point}</li>)}
+    </ul>
+  </section>
 
   <section class="section panel">
     <h2>What matters in practice</h2>
@@ -85,6 +111,21 @@ const repo = 'repo' in project ? project.repo : undefined;
 </Page>
 
 <style>
+  .status {
+    display: inline-block;
+    margin: 0 0 0.65rem;
+    padding: 0.28rem 0.55rem;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: linear-gradient(145deg, rgba(13, 115, 119, 0.14), rgba(255, 255, 255, 0.5));
+    border: 1px solid rgba(13, 115, 119, 0.22);
+    border-radius: 8px;
+  }
+
   .lede {
     font-size: 1.15rem;
     color: var(--ink-soft);

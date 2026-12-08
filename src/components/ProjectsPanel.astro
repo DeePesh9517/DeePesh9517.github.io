@@ -63,14 +63,17 @@ function emphasize(text: string) {
 
         return (
           <article class="overlay-panel" data-project-panel={index} hidden>
+            <p class="status">{project.status}</p>
             <p class="summary">{project.summary}</p>
 
-            <div class="block">
-              <h4>Topics</h4>
-              <div class="tag-row">
-                {project.topics.map((topic) => (
-                  <span class="tag">{topic}</span>
-                ))}
+            <div class="fact-row">
+              <div class="fact">
+                <span class="fact-label">Problem</span>
+                <span class="fact-value" set:html={emphasize(project.problem)} />
+              </div>
+              <div class="fact">
+                <span class="fact-label">Approach</span>
+                <span class="fact-value" set:html={emphasize(project.approach)} />
               </div>
             </div>
 
@@ -86,12 +89,39 @@ function emphasize(text: string) {
               </dl>
             </div>
 
+            <div class="block">
+              <h4>Topics</h4>
+              <div class="tag-row">
+                {project.topics.map((topic) => (
+                  <span class="tag">{topic}</span>
+                ))}
+              </div>
+            </div>
+
+            <div class="block">
+              <h4>Stack</h4>
+              <div class="tag-row">
+                {project.stack.map((item) => (
+                  <span class="tag">{item}</span>
+                ))}
+              </div>
+            </div>
+
             {description && (
               <div class="block">
-                <h4>About</h4>
+                <h4>Project details</h4>
                 <p class="description" set:html={emphasize(description)} />
               </div>
             )}
+
+            <div class="block">
+              <h4>What it covers</h4>
+              <ul class="impact-list">
+                {project.features.map((point) => (
+                  <li set:html={emphasize(point)} />
+                ))}
+              </ul>
+            </div>
 
             <div class="block">
               <h4>What matters in practice</h4>
@@ -260,14 +290,68 @@ function emphasize(text: string) {
   }
 
   #project-overlay-title {
-    margin: 0 2rem 0.75rem 0;
+    margin: 0 2rem 0.45rem 0;
     font-size: clamp(1.25rem, 3vw, 1.6rem);
+  }
+
+  .status {
+    display: inline-block;
+    margin: 0 0 0.55rem;
+    padding: 0.28rem 0.55rem;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: linear-gradient(145deg, rgba(13, 115, 119, 0.14), rgba(255, 255, 255, 0.5));
+    border: 1px solid rgba(13, 115, 119, 0.22);
+    border-radius: 8px;
   }
 
   .summary {
     margin: 0 0 1rem;
     color: var(--ink-soft);
     font-size: 1.02rem;
+  }
+
+  .fact-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .fact {
+    padding: 0.75rem 0.85rem;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.4));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .fact-label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-family: var(--font-display);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .fact-value {
+    display: block;
+    color: var(--ink);
+    font-size: 0.94rem;
+    line-height: 1.45;
+  }
+
+  .fact-value :global(strong),
+  .description :global(strong),
+  .impact-list :global(strong) {
+    color: var(--accent);
+    font-weight: 700;
   }
 
   .block {
@@ -323,12 +407,6 @@ function emphasize(text: string) {
     color: var(--ink-soft);
   }
 
-  .description :global(strong),
-  .impact-list :global(strong) {
-    color: var(--accent);
-    font-weight: 700;
-  }
-
   .impact-list {
     margin: 0;
     padding-left: 1.15rem;
@@ -347,8 +425,9 @@ function emphasize(text: string) {
   }
 
   @media (max-width: 720px) {
+    .fact-row,
     .metric-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1fr;
     }
   }
 </style>

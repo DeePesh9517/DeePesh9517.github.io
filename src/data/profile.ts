@@ -218,22 +218,43 @@ export const profile = {
     {
       slug: "local-semantic-search",
       title: "Local semantic search",
+      status: "Shipped reference repo",
       summary:
         "Offline-first search over your own notes: chunk, embed, and rank by meaning, with an optional API embeddings backend.",
+      problem:
+        "Most semantic search demos jump straight to hosted APIs and vector databases, which hides the retrieval basics and makes private notes harder to search offline.",
+      approach:
+        "Build a transparent Python CLI that loads local markdown/text, chunks with overlap, embeds with a pluggable backend, stores an inspectable index, and ranks by cosine similarity.",
       description:
-        "A small Python toolkit for semantic search over local markdown and text notes. It loads documents, splits them into overlapping chunks, embeds those chunks, and stores a simple inspectable index (`vectors.npy` plus `index.json`). Search embeds the query the same way and ranks chunks by cosine similarity. The default backend runs offline with sentence-transformers. An OpenAI-compatible API backend is optional when you want hosted embeddings, and a hashing backend exists for quick smoke tests without downloading a model. This is the retrieval foundation before a full RAG stack: no chat UI, no agents, just search you can understand and extend.",
+        "A small company-agnostic toolkit for the retrieval foundation before a full RAG stack. Default embeddings run offline with sentence-transformers. An OpenAI-compatible API backend is optional for hosted models, and a hashing backend supports quick smoke tests without downloading a model. The index is just `vectors.npy` plus `index.json`, so you can inspect metadata, backend choice, and ranked chunks without opaque infrastructure.",
       topics: ["Retrieval", "Embeddings", "CLI"],
+      stack: [
+        "Python",
+        "sentence-transformers",
+        "NumPy",
+        "CLI",
+        "OpenAI-compatible API",
+        "Hashing fallback",
+      ],
       highlights: [
         { label: "Mode", value: "Offline-first" },
         { label: "Core loop", value: "Chunk → embed → rank" },
         { label: "Index", value: "vectors.npy + JSON" },
-        { label: "Optional API", value: "OpenAI-compatible" },
+        { label: "Backends", value: "Local / API / Hash" },
+      ],
+      features: [
+        "Index local notes from a docs folder into an inspectable on-disk store.",
+        "Search by meaning with configurable top-k ranking.",
+        "Switch backends with the same CLI: local, API, or hashing.",
+        "Record which backend/model built the index for transparent debugging.",
+        "Keep the scope tight: retrieval only, no chat UI or agent layer.",
       ],
       takeaways: [
         "Start offline so private notes never need an API key for day-to-day search.",
         "Keep an optional OpenAI-compatible API backend for hosted embedding models.",
-        "Store a simple inspectable index (vectors + JSON metadata) before adding a vector database.",
+        "Store a simple inspectable index before introducing a vector database.",
         "Learn the retrieval loop first: chunk, embed, rank. Generation can come later.",
+        "A hashing backend is useful for tests and demos when model downloads are blocked.",
       ],
       repo: "https://github.com/DeePesh9517/local-semantic-search",
       blog: {
@@ -244,81 +265,167 @@ export const profile = {
     {
       slug: "multi-agent-workflows",
       title: "Multi-agent execution graphs",
+      status: "Architecture pattern",
       summary:
         "How to keep nested agents deterministic when state moves between parent and child workflows.",
+      problem:
+        "Nested agent systems look powerful until state hand-offs become vague, child agents mutate shared context, and failures become impossible to reproduce.",
+      approach:
+        "Treat every parent/child boundary as a typed contract, instrument tool calls and prompt outcomes, and prefer deterministic graphs over clever but opaque autonomy.",
       description:
-        "Patterns for designing nested agent graphs where parent and child workflows exchange state without silent drift. Focuses on typed hand-offs, telemetry, and deterministic execution once users depend on the system.",
+        "A knowledge note on designing multi-agent execution graphs for production use. It covers state-passing between nested agents, schema discipline for inputs/outputs, telemetry that explains drift, and the reliability trade-offs that matter once users depend on the workflow every day.",
       topics: ["Agents", "Orchestration", "Reliability"],
+      stack: [
+        "Multi-agent orchestration",
+        "Typed state contracts",
+        "Tool telemetry",
+        "Prompt/action tracing",
+        "Workflow graphs",
+      ],
       highlights: [
         { label: "Pattern", value: "Nested agents" },
         { label: "Risk", value: "State drift" },
         { label: "Fix", value: "Typed contracts" },
         { label: "Ops", value: "Telemetry" },
       ],
+      features: [
+        "Define explicit input/output schemas for every agent hand-off.",
+        "Log tool calls, prompt variants, and outcomes for replayable diagnosis.",
+        "Prefer deterministic routing for critical paths over open-ended agent chatter.",
+        "Isolate child-agent side effects so parent state stays predictable.",
+        "Design fallbacks and human hand-off when confidence or schema validation fails.",
+      ],
       takeaways: [
         "Nested agents fail when state contracts are vague. Treat every hand-off as a typed interface.",
         "Telemetry on tool calls and prompt outcomes beats guessing why an agent drifted.",
         "Determinism matters more than cleverness once users depend on the workflow.",
+        "Child agents should return structured results, not mutate a shared blob of memory.",
+        "Reliability work is product work: timeouts, retries, and validation belong in the graph.",
       ],
     },
     {
       slug: "production-rag",
       title: "Production RAG systems",
+      status: "Architecture pattern",
       summary:
         "Chunking, retrieval grounding and evaluation patterns that reduce hallucinations in enterprise knowledge bases.",
+      problem:
+        "Enterprise RAG demos look fluent while quietly answering from the wrong documents, ignoring access rules, or never measuring whether the answer was grounded.",
+      approach:
+        "Treat chunking as a product decision, ground generation in retrieved evidence, evaluate faithfulness, and enforce access control inside the retrieval path.",
       description:
-        "Practical RAG design for enterprise knowledge: chunking as a product decision, evidence-grounded answers, and access control in the retrieval path rather than as an afterthought.",
+        "A practical guide to production RAG for enterprise knowledge bases. It focuses on retrieval quality, evidence grounding, evaluation beyond fluency, secure connectors, and the operational habits that keep answers trustworthy after launch.",
       topics: ["RAG", "Retrieval", "Evaluation"],
+      stack: [
+        "Chunking strategies",
+        "Vector retrieval",
+        "Grounded generation",
+        "Faithfulness evals",
+        "Access-controlled connectors",
+      ],
       highlights: [
         { label: "Focus", value: "Grounding" },
         { label: "Chunking", value: "Product decision" },
         { label: "Measure", value: "Faithfulness" },
         { label: "Security", value: "In retrieval" },
       ],
+      features: [
+        "Choose chunk size/overlap against the questions users actually ask.",
+        "Require answers to cite or rest on retrieved evidence, not model memory alone.",
+        "Evaluate faithfulness and retrieval hit-rate, not only answer fluency.",
+        "Push authZ into connectors so users only retrieve what they can see.",
+        "Monitor drift when source documents change after deployment.",
+      ],
       takeaways: [
         "Chunking strategy is a product decision: too large loses precision, too small loses context.",
         "Ground answers in retrieved evidence and measure faithfulness, not only fluency.",
         "Secure connectors and access control belong in the retrieval path, not as an afterthought.",
+        "A beautiful wrong answer is still a failure mode worth instrumenting.",
+        "Production RAG needs refresh and re-index habits as content changes.",
       ],
     },
     {
       slug: "vision-inspection",
       title: "Computer vision for inspection",
+      status: "Applied ML pattern",
       summary:
         "Detection and segmentation pipelines that turn visual evidence into structured decisions.",
+      problem:
+        "Inspection teams need countable outcomes from images, but raw model scores are hard to audit and rare defects are expensive to collect.",
+      approach:
+        "Combine detection and segmentation, augment rare classes synthetically when needed, and keep a human review loop until the error budget is proven.",
       description:
-        "Inspection systems that combine detection and segmentation so visual evidence becomes countable, auditable outcomes, with human review loops while error budgets are still being proven.",
+        "A pattern note for computer-vision inspection systems that convert images into structured, reviewable decisions. Covers detection plus segmentation, synthetic data for rare classes, auditability, and the operational path from model output to trustworthy action.",
       topics: ["Computer Vision", "PyTorch", "SAM"],
+      stack: [
+        "PyTorch",
+        "Object detection",
+        "Segmentation",
+        "SAM-style masks",
+        "Synthetic augmentation",
+        "Human-in-the-loop review",
+      ],
       highlights: [
         { label: "Pipeline", value: "Detect + segment" },
         { label: "Output", value: "Structured decisions" },
         { label: "Data", value: "Synthetic augment" },
         { label: "Safety", value: "Human review" },
       ],
+      features: [
+        "Detect regions of interest, then segment them into measurable evidence.",
+        "Emit structured outputs operators can count, compare, and audit.",
+        "Use synthetic augmentation to expand rare classes when collection is scarce.",
+        "Route uncertain cases to human review instead of silent auto-actions.",
+        "Track false positives/negatives against an explicit error budget.",
+      ],
       takeaways: [
         "Detection plus segmentation turns images into countable, auditable decisions.",
         "Synthetic augmentation can expand rare classes when collection is expensive.",
         "Keep a human review loop for edge cases until the error budget is proven.",
+        "Operators trust systems that explain what was found, not only a confidence score.",
+        "Inspection quality is a process metric as much as a model metric.",
       ],
     },
     {
       slug: "mlops-lifecycles",
       title: "MLOps lifecycles that ship",
+      status: "Operating model",
       summary:
         "Deployment, monitoring and iteration loops that cut the time from notebook to production.",
+      problem:
+        "Models stall between notebook and production when packaging, monitoring, and rollback are treated as separate afterthoughts.",
+      approach:
+        "Run training, registry, deployment, monitoring, and rollback as one owned loop with the same seriousness as model quality metrics.",
       description:
-        "An end-to-end MLOps loop covering training, registry, deployment, monitoring, and rollback readiness so shipping models is as measurable as model quality itself.",
+        "An operating model for shipping ML systems repeatedly. It connects experiment tracking, model registry, containerized deployment, production monitoring, and rollback readiness so teams can measure time-to-deploy and keep ownership after launch.",
       topics: ["MLOps", "MLflow", "Monitoring"],
+      stack: [
+        "MLflow",
+        "Model registry",
+        "Containerization",
+        "CI/CD",
+        "Production monitoring",
+        "Rollback playbooks",
+      ],
       highlights: [
         { label: "Loop", value: "Train → deploy → watch" },
         { label: "Metric", value: "Time-to-deploy" },
         { label: "Readiness", value: "Rollback" },
         { label: "Ownership", value: "Logs + alerts" },
       ],
+      features: [
+        "Track experiments and promote models through a registry instead of ad-hoc copies.",
+        "Package training and serving so the same artifact path reaches production.",
+        "Monitor live quality, latency, and data drift with actionable alerts.",
+        "Practice rollback the same way you practice deployment.",
+        "Make time-to-deploy a first-class team metric beside accuracy.",
+      ],
       takeaways: [
         "Package training, registry, deployment and monitoring as one loop.",
         "Measure time-to-deploy and rollback readiness the same way you measure model quality.",
         "Production ownership includes the boring work: logs, alerts, and quiet iteration.",
+        "A model that cannot be rolled back is not fully shipped.",
+        "MLOps succeeds when the next deploy is boring, not heroic.",
       ],
     },
   ],
