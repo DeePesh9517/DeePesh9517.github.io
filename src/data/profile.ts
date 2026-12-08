@@ -223,6 +223,18 @@ export const profile = {
       description:
         "A small Python toolkit for semantic search over local markdown and text notes. It loads documents, splits them into overlapping chunks, embeds those chunks, and stores a simple inspectable index (`vectors.npy` plus `index.json`). Search embeds the query the same way and ranks chunks by cosine similarity. The default backend runs offline with sentence-transformers. An OpenAI-compatible API backend is optional when you want hosted embeddings, and a hashing backend exists for quick smoke tests without downloading a model. This is the retrieval foundation before a full RAG stack: no chat UI, no agents, just search you can understand and extend.",
       topics: ["Retrieval", "Embeddings", "CLI"],
+      highlights: [
+        { label: "Mode", value: "Offline-first" },
+        { label: "Core loop", value: "Chunk → embed → rank" },
+        { label: "Index", value: "vectors.npy + JSON" },
+        { label: "Optional API", value: "OpenAI-compatible" },
+      ],
+      takeaways: [
+        "Start offline so private notes never need an API key for day-to-day search.",
+        "Keep an optional OpenAI-compatible API backend for hosted embedding models.",
+        "Store a simple inspectable index (vectors + JSON metadata) before adding a vector database.",
+        "Learn the retrieval loop first: chunk, embed, rank. Generation can come later.",
+      ],
       repo: "https://github.com/DeePesh9517/local-semantic-search",
       blog: {
         title: "Local semantic search, without the jargon fog",
@@ -234,28 +246,80 @@ export const profile = {
       title: "Multi-agent execution graphs",
       summary:
         "How to keep nested agents deterministic when state moves between parent and child workflows.",
+      description:
+        "Patterns for designing nested agent graphs where parent and child workflows exchange state without silent drift. Focuses on typed hand-offs, telemetry, and deterministic execution once users depend on the system.",
       topics: ["Agents", "Orchestration", "Reliability"],
+      highlights: [
+        { label: "Pattern", value: "Nested agents" },
+        { label: "Risk", value: "State drift" },
+        { label: "Fix", value: "Typed contracts" },
+        { label: "Ops", value: "Telemetry" },
+      ],
+      takeaways: [
+        "Nested agents fail when state contracts are vague. Treat every hand-off as a typed interface.",
+        "Telemetry on tool calls and prompt outcomes beats guessing why an agent drifted.",
+        "Determinism matters more than cleverness once users depend on the workflow.",
+      ],
     },
     {
       slug: "production-rag",
       title: "Production RAG systems",
       summary:
         "Chunking, retrieval grounding and evaluation patterns that reduce hallucinations in enterprise knowledge bases.",
+      description:
+        "Practical RAG design for enterprise knowledge: chunking as a product decision, evidence-grounded answers, and access control in the retrieval path rather than as an afterthought.",
       topics: ["RAG", "Retrieval", "Evaluation"],
+      highlights: [
+        { label: "Focus", value: "Grounding" },
+        { label: "Chunking", value: "Product decision" },
+        { label: "Measure", value: "Faithfulness" },
+        { label: "Security", value: "In retrieval" },
+      ],
+      takeaways: [
+        "Chunking strategy is a product decision: too large loses precision, too small loses context.",
+        "Ground answers in retrieved evidence and measure faithfulness, not only fluency.",
+        "Secure connectors and access control belong in the retrieval path, not as an afterthought.",
+      ],
     },
     {
       slug: "vision-inspection",
       title: "Computer vision for inspection",
       summary:
         "Detection and segmentation pipelines that turn visual evidence into structured decisions.",
+      description:
+        "Inspection systems that combine detection and segmentation so visual evidence becomes countable, auditable outcomes, with human review loops while error budgets are still being proven.",
       topics: ["Computer Vision", "PyTorch", "SAM"],
+      highlights: [
+        { label: "Pipeline", value: "Detect + segment" },
+        { label: "Output", value: "Structured decisions" },
+        { label: "Data", value: "Synthetic augment" },
+        { label: "Safety", value: "Human review" },
+      ],
+      takeaways: [
+        "Detection plus segmentation turns images into countable, auditable decisions.",
+        "Synthetic augmentation can expand rare classes when collection is expensive.",
+        "Keep a human review loop for edge cases until the error budget is proven.",
+      ],
     },
     {
       slug: "mlops-lifecycles",
       title: "MLOps lifecycles that ship",
       summary:
         "Deployment, monitoring and iteration loops that cut the time from notebook to production.",
+      description:
+        "An end-to-end MLOps loop covering training, registry, deployment, monitoring, and rollback readiness so shipping models is as measurable as model quality itself.",
       topics: ["MLOps", "MLflow", "Monitoring"],
+      highlights: [
+        { label: "Loop", value: "Train → deploy → watch" },
+        { label: "Metric", value: "Time-to-deploy" },
+        { label: "Readiness", value: "Rollback" },
+        { label: "Ownership", value: "Logs + alerts" },
+      ],
+      takeaways: [
+        "Package training, registry, deployment and monitoring as one loop.",
+        "Measure time-to-deploy and rollback readiness the same way you measure model quality.",
+        "Production ownership includes the boring work: logs, alerts, and quiet iteration.",
+      ],
     },
   ],
 } as const;

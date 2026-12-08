@@ -13,35 +13,6 @@ const { project } = Astro.props;
 const description = 'description' in project ? project.description : undefined;
 const blog = 'blog' in project ? project.blog : undefined;
 const repo = 'repo' in project ? project.repo : undefined;
-
-const details: Record<string, string[]> = {
-  'local-semantic-search': [
-    'Start offline so private notes never need an API key for day-to-day search.',
-    'Keep an optional OpenAI-compatible API backend for hosted embedding models.',
-    'Store a simple inspectable index (vectors + JSON metadata) before adding a vector database.',
-    'Learn the retrieval loop first: chunk, embed, rank. Generation can come later.',
-  ],
-  'multi-agent-workflows': [
-    'Nested agents fail when state contracts are vague. Treat every hand-off as a typed interface.',
-    'Telemetry on tool calls and prompt outcomes beats guessing why an agent drifted.',
-    'Determinism matters more than cleverness once users depend on the workflow.',
-  ],
-  'production-rag': [
-    'Chunking strategy is a product decision: too large loses precision, too small loses context.',
-    'Ground answers in retrieved evidence and measure faithfulness, not only fluency.',
-    'Secure connectors and access control belong in the retrieval path, not as an afterthought.',
-  ],
-  'vision-inspection': [
-    'Detection plus segmentation turns images into countable, auditable decisions.',
-    'Synthetic augmentation can expand rare classes when collection is expensive.',
-    'Keep a human review loop for edge cases until the error budget is proven.',
-  ],
-  'mlops-lifecycles': [
-    'Package training, registry, deployment and monitoring as one loop.',
-    'Measure time-to-deploy and rollback readiness the same way you measure model quality.',
-    'Production ownership includes the boring work: logs, alerts, and quiet iteration.',
-  ],
-};
 ---
 
 <Page title={project.title} description={project.summary}>
@@ -53,6 +24,20 @@ const details: Record<string, string[]> = {
       {project.topics.map((topic) => <span class="tag">{topic}</span>)}
     </div>
   </div>
+
+  <section class="section panel">
+    <h2>Key details</h2>
+    <dl class="metric-grid">
+      {
+        project.highlights.map((item) => (
+          <div class="metric">
+            <dt>{item.label}</dt>
+            <dd>{item.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
 
   {
     description && (
@@ -66,13 +51,13 @@ const details: Record<string, string[]> = {
   <section class="section panel">
     <h2>What matters in practice</h2>
     <ul>
-      {(details[project.slug] ?? []).map((point) => <li>{point}</li>)}
+      {project.takeaways.map((point) => <li>{point}</li>)}
     </ul>
   </section>
 
   {
     blog && (
-      <section class="section">
+      <section class="section panel">
         <h2>Read the write-up</h2>
         <p>
           For a casual walkthrough of the concept and implementation, read the blog post:{' '}
@@ -105,11 +90,52 @@ const details: Record<string, string[]> = {
     color: var(--ink-soft);
   }
 
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin: 0;
+  }
+
+  .metric {
+    padding: 0.75rem 0.65rem;
+    text-align: center;
+    background: linear-gradient(145deg, rgba(13, 115, 119, 0.14), rgba(255, 255, 255, 0.55));
+    border: 1px solid rgba(13, 115, 119, 0.22);
+    border-radius: var(--radius-sm);
+  }
+
+  .metric dt {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-display);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .metric dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+
   ul {
     padding-left: 1.15rem;
+    margin: 0;
   }
 
   li + li {
     margin-top: 0.55rem;
+  }
+
+  @media (max-width: 800px) {
+    .metric-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 </style>

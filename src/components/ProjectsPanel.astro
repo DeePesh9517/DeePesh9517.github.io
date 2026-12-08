@@ -2,19 +2,29 @@
 import { profile } from '../data/profile';
 
 const projects = profile.projects;
+
+function emphasize(text: string) {
+  return text.replace(/(\d[\d,]*(?:\.\d+)?%|\b\d+x\b|\b\d[\d,]*\+)/gi, '<strong>$1</strong>');
+}
 ---
 
 <section class="projects-panel fade-up-delay" aria-labelledby="projects-heading">
   <div class="section-head">
     <p class="eyebrow">Selected work</p>
     <h2 id="projects-heading">Projects</h2>
-    <p class="muted">Company-agnostic systems and patterns.</p>
+    <p class="muted">Click a project to open the details.</p>
   </div>
 
   <div class="project-list">
     {
-      projects.map((project) => (
-        <a class="project-card" href={`/projects/${project.slug}`}>
+      projects.map((project, index) => (
+        <button
+          type="button"
+          class="project-card"
+          data-project-open={index}
+          aria-haspopup="dialog"
+          aria-controls="project-overlay"
+        >
           <h3>{project.title}</h3>
           <p class="muted">{project.summary}</p>
           <div class="tag-row">
@@ -22,13 +32,97 @@ const projects = profile.projects;
               <span class="tag">{topic}</span>
             ))}
           </div>
-        </a>
+        </button>
       ))
     }
   </div>
 
   <a class="all-link" href="/projects">Browse all projects</a>
 </section>
+
+<div
+  id="project-overlay"
+  class="overlay"
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="project-overlay-title"
+>
+  <div class="overlay-backdrop" data-project-close tabindex="-1"></div>
+  <div class="overlay-card" role="document">
+    <button type="button" class="overlay-close" data-project-close aria-label="Close project details">
+      <span aria-hidden="true">×</span>
+    </button>
+    <p class="eyebrow">Project</p>
+    <h3 id="project-overlay-title"></h3>
+    {
+      projects.map((project, index) => {
+        const repo = 'repo' in project ? project.repo : undefined;
+        const blog = 'blog' in project ? project.blog : undefined;
+        const description = 'description' in project ? project.description : undefined;
+
+        return (
+          <article class="overlay-panel" data-project-panel={index} hidden>
+            <p class="summary">{project.summary}</p>
+
+            <div class="block">
+              <h4>Topics</h4>
+              <div class="tag-row">
+                {project.topics.map((topic) => (
+                  <span class="tag">{topic}</span>
+                ))}
+              </div>
+            </div>
+
+            <div class="block">
+              <h4>Key details</h4>
+              <dl class="metric-grid">
+                {project.highlights.map((item) => (
+                  <div class="metric">
+                    <dt>{item.label}</dt>
+                    <dd>{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            {description && (
+              <div class="block">
+                <h4>About</h4>
+                <p class="description" set:html={emphasize(description)} />
+              </div>
+            )}
+
+            <div class="block">
+              <h4>What matters in practice</h4>
+              <ul class="impact-list">
+                {project.takeaways.map((point) => (
+                  <li set:html={emphasize(point)} />
+                ))}
+              </ul>
+            </div>
+
+            <div class="cta-row">
+              {repo && (
+                <a class="btn" href={repo} target="_blank" rel="noopener noreferrer">
+                  View repository
+                </a>
+              )}
+              {blog && (
+                <a class="btn btn-ghost" href={blog.href}>
+                  Read the blog
+                </a>
+              )}
+              <a class="btn btn-ghost" href={`/projects/${project.slug}`}>
+                Open project page
+              </a>
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+</div>
 
 <style>
   .projects-panel {
@@ -60,8 +154,11 @@ const projects = profile.projects;
 
   .project-card {
     display: block;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
     padding: 0.9rem 1rem;
-    text-decoration: none;
     color: inherit;
     background: linear-gradient(145deg, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0.14));
     border: 1px solid var(--glass-border);
@@ -72,11 +169,12 @@ const projects = profile.projects;
     transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease);
   }
 
-  .project-card:hover {
+  .project-card:hover,
+  .project-card:focus-visible {
     transform: translateY(-1px);
     border-color: rgba(13, 115, 119, 0.4);
     background: linear-gradient(145deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.22));
-    color: inherit;
+    outline: none;
   }
 
   .project-card h3 {
@@ -101,4 +199,213 @@ const projects = profile.projects;
   .all-link:hover {
     color: var(--ink);
   }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+  }
+
+  .overlay[hidden] {
+    display: none;
+  }
+
+  .overlay-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(21, 37, 54, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .overlay-card {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 42rem);
+    max-height: min(88vh, 46rem);
+    overflow: auto;
+    padding: 1.4rem 1.4rem 1.5rem;
+    background: linear-gradient(150deg, rgba(248, 251, 253, 0.97), rgba(236, 243, 248, 0.94));
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 18px 48px rgba(21, 37, 54, 0.22), var(--glass-highlight);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border-radius: var(--radius);
+    animation: rise 0.35s var(--ease) both;
+  }
+
+  .overlay-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.2));
+    color: var(--ink);
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: var(--glass-highlight);
+  }
+
+  .overlay-close:hover,
+  .overlay-close:focus-visible {
+    border-color: rgba(13, 115, 119, 0.4);
+    outline: none;
+  }
+
+  #project-overlay-title {
+    margin: 0 2rem 0.75rem 0;
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+  }
+
+  .summary {
+    margin: 0 0 1rem;
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+  }
+
+  .block {
+    margin-bottom: 1.1rem;
+  }
+
+  .block h4 {
+    margin: 0 0 0.55rem;
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin: 0;
+  }
+
+  .metric {
+    padding: 0.75rem 0.65rem;
+    text-align: center;
+    background: linear-gradient(145deg, rgba(13, 115, 119, 0.14), rgba(255, 255, 255, 0.55));
+    border: 1px solid rgba(13, 115, 119, 0.22);
+    border-radius: var(--radius-sm);
+  }
+
+  .metric dt {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-display);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .metric dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+
+  .description {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+
+  .description :global(strong),
+  .impact-list :global(strong) {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .impact-list {
+    margin: 0;
+    padding-left: 1.15rem;
+  }
+
+  .impact-list li + li {
+    margin-top: 0.55rem;
+  }
+
+  .cta-row {
+    margin-top: 0.35rem;
+  }
+
+  .overlay-panel[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 720px) {
+    .metric-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
 </style>
+
+<script>
+  function initProjectOverlay() {
+    const overlay = document.getElementById('project-overlay');
+    if (!overlay || overlay.dataset.ready === 'true') return;
+    overlay.dataset.ready = 'true';
+
+    const panels = Array.from(overlay.querySelectorAll('[data-project-panel]'));
+    const openers = Array.from(document.querySelectorAll('[data-project-open]'));
+    const closers = Array.from(overlay.querySelectorAll('[data-project-close]'));
+    const title = overlay.querySelector('#project-overlay-title');
+    let lastFocus = null;
+
+    const titles = openers.map((opener) => {
+      const heading = opener.querySelector('h3');
+      return heading?.textContent?.trim() || 'Project';
+    });
+
+    function openPanel(index) {
+      panels.forEach((panel) => {
+        panel.hidden = panel.getAttribute('data-project-panel') !== String(index);
+      });
+      if (title) title.textContent = titles[Number(index)] || 'Project';
+      lastFocus = document.activeElement;
+      overlay.hidden = false;
+      document.body.style.overflow = 'hidden';
+      const closeBtn = overlay.querySelector('.overlay-close');
+      if (closeBtn instanceof HTMLElement) closeBtn.focus();
+    }
+
+    function closeOverlay() {
+      overlay.hidden = true;
+      document.body.style.overflow = '';
+      panels.forEach((panel) => {
+        panel.hidden = true;
+      });
+      if (lastFocus instanceof HTMLElement) lastFocus.focus();
+    }
+
+    openers.forEach((opener) => {
+      opener.addEventListener('click', () => {
+        openPanel(opener.getAttribute('data-project-open') || '0');
+      });
+    });
+
+    closers.forEach((closer) => {
+      closer.addEventListener('click', closeOverlay);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !overlay.hidden) closeOverlay();
+    });
+  }
+
+  initProjectOverlay();
+  document.addEventListener('astro:page-load', initProjectOverlay);
+</script>
