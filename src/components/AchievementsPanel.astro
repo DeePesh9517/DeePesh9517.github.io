@@ -33,7 +33,7 @@ const achievements = profile.achievements;
   .achievements-panel {
     margin-top: 1.25rem;
     padding: 1.35rem 1.45rem 1.5rem;
-    background: linear-gradient(150deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.18));
+    background: var(--surface-panel);
     border: 1px solid var(--glass-border-strong);
     box-shadow: var(--glass-shadow);
     backdrop-filter: blur(22px) saturate(165%);
@@ -57,7 +57,7 @@ const achievements = profile.achievements;
 
   .achievement-card {
     padding: 1rem 1.05rem;
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.16));
+    background: var(--surface-card);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius-sm);
     box-shadow: var(--glass-shadow);
@@ -68,7 +68,7 @@ const achievements = profile.achievements;
 
   .achievement-card:hover {
     transform: translateY(-1px);
-    border-color: rgba(13, 115, 119, 0.35);
+    border-color: rgba(62, 207, 200, 0.4);
   }
 
   .type {
@@ -81,8 +81,8 @@ const achievements = profile.achievements;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--accent);
-    background: linear-gradient(145deg, rgba(13, 115, 119, 0.14), rgba(255, 255, 255, 0.45));
-    border: 1px solid rgba(13, 115, 119, 0.2);
+    background: var(--surface-chip);
+    border: 1px solid rgba(62, 207, 200, 0.28);
     border-radius: 8px;
   }
 

@@ -34,7 +34,7 @@ const groups = Object.entries(profile.skills);
   .skills-panel {
     margin-top: 1.25rem;
     padding: 1rem 1.15rem 1.1rem;
-    background: linear-gradient(150deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.18));
+    background: var(--surface-panel);
     border: 1px solid var(--glass-border-strong);
     box-shadow: var(--glass-shadow);
     backdrop-filter: blur(22px) saturate(165%);
@@ -63,7 +63,7 @@ const groups = Object.entries(profile.skills);
 
   .skill-card {
     padding: 0.7rem 0.75rem;
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0.14));
+    background: var(--surface-card);
     border: 1px solid var(--glass-border);
     border-radius: 12px;
     box-shadow: var(--glass-highlight);
@@ -89,7 +89,7 @@ const groups = Object.entries(profile.skills);
     justify-content: space-between;
     gap: 0.4rem;
     padding: 0.18rem 0;
-    border-bottom: 1px solid rgba(21, 37, 54, 0.06);
+    border-bottom: 1px solid var(--divider);
   }
 
   .skill-rows li:last-child {

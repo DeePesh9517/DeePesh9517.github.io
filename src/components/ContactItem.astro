@@ -36,7 +36,7 @@ const Tag = href ? 'a' : 'div';
     padding: 0.8rem 0.9rem;
     text-decoration: none;
     color: inherit;
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0.14));
+    background: var(--surface-card);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius-sm);
     box-shadow: var(--glass-shadow);
@@ -47,8 +47,8 @@ const Tag = href ? 'a' : 'div';
 
   a.contact-item:hover {
     transform: translateY(-1px);
-    border-color: rgba(13, 115, 119, 0.35);
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.22));
+    border-color: rgba(62, 207, 200, 0.4);
+    background: var(--surface-card-hover);
     color: inherit;
   }
 
@@ -60,7 +60,7 @@ const Tag = href ? 'a' : 'div';
     height: 2.1rem;
     border-radius: 10px;
     color: var(--accent);
-    background: linear-gradient(145deg, rgba(13, 115, 119, 0.16), rgba(255, 255, 255, 0.28));
+    background: var(--surface-chip);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-highlight);
     backdrop-filter: blur(10px);
