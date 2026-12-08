@@ -1,0 +1,45 @@
+---
+import ContactItem from './ContactItem.astro';
+import { profile } from '../data/profile';
+
+const linkedInHandle = profile.linkedin.replace(/^https?:\/\/(www\.)?linkedin\.com\/in\//, '').replace(/\/$/, '');
+const githubHandle = profile.github.replace(/^https?:\/\/(www\.)?github\.com\//, '').replace(/\/$/, '');
+---
+
+<aside class="contact-details" aria-label="Contact information">
+  <p class="eyebrow">Contact</p>
+  <div class="list">
+    <ContactItem icon="mail" label="Email" value={profile.email} href={`mailto:${profile.email}`} />
+    <ContactItem icon="map-pin" label="Location" value={profile.location} />
+    <ContactItem
+      icon="linkedin"
+      label="LinkedIn"
+      value={linkedInHandle}
+      href={profile.linkedin}
+      external
+    />
+    <ContactItem
+      icon="github"
+      label="GitHub"
+      value={githubHandle}
+      href={profile.github}
+      external
+    />
+    <ContactItem icon="file-text" label="Resume" value="Download PDF" href="/resume.pdf" />
+  </div>
+</aside>
+
+<style>
+  .contact-details {
+    min-width: 0;
+  }
+
+  .eyebrow {
+    margin-top: 0;
+  }
+
+  .list {
+    display: grid;
+    gap: 0.65rem;
+  }
+</style>

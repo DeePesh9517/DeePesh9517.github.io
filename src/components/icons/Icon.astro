@@ -1,0 +1,64 @@
+---
+interface Props {
+  name: 'mail' | 'map-pin' | 'linkedin' | 'github' | 'file-text';
+  label?: string;
+}
+
+const { name, label = '' } = Astro.props;
+---
+
+<span class="icon" aria-hidden={label ? undefined : 'true'} aria-label={label || undefined}>
+  {
+    name === 'mail' && (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="m3 7 9 7 9-7" />
+      </svg>
+    )
+  }
+  {
+    name === 'map-pin' && (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11Z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </svg>
+    )
+  }
+  {
+    name === 'linkedin' && (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <path d="M8 11v5M8 8v.01M12 16v-5a2 2 0 0 1 4 0v5" />
+      </svg>
+    )
+  }
+  {
+    name === 'github' && (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.9a3.4 3.4 0 0 0-1-2.6c3.2-.3 6.5-1.6 6.5-7A5.4 5.4 0 0 0 18 4.8 5 5 0 0 0 18 1s-1.3-.4-4.2 1.5A14.5 14.5 0 0 0 6 2.5C3.1 1 1.8 1.4 1.8 1.4a5 5 0 0 0-.1 3.4A5.4 5.4 0 0 0 0 9.5c0 5.4 3.3 6.7 6.5 7a3.4 3.4 0 0 0-1 2.6V21" />
+      </svg>
+    )
+  }
+  {
+    name === 'file-text' && (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
+        <path d="M14 2v6h6M9 13h6M9 17h6M9 9h1" />
+      </svg>
+    )
+  }
+</span>
+
+<style>
+  .icon {
+    display: inline-flex;
+    width: 1.15rem;
+    height: 1.15rem;
+    flex-shrink: 0;
+  }
+
+  .icon :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+</style>
