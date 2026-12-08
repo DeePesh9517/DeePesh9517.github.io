@@ -2,6 +2,20 @@
 import { profile } from '../data/profile';
 
 const roles = profile.experience;
+
+type Role = (typeof roles)[number];
+
+const groups = roles.reduce<
+  { company: string; logo: string; items: { role: Role; index: number }[] }[]
+>((acc, role, index) => {
+  const last = acc[acc.length - 1];
+  if (last && last.company === role.company) {
+    last.items.push({ role, index });
+  } else {
+    acc.push({ company: role.company, logo: role.logo, items: [{ role, index }] });
+  }
+  return acc;
+}, []);
 ---
 
 <section class="experience-timeline fade-up" aria-labelledby="experience-heading">
@@ -11,24 +25,34 @@ const roles = profile.experience;
     <p class="muted">Click a role to open the details.</p>
   </div>
 
-  <ol class="timeline-track">
+  <ol class="company-list">
     {
-      roles.map((role, index) => (
-        <li class="timeline-node">
-          <button
-            type="button"
-            class="timeline-marker"
-            data-experience-open={index}
-            aria-haspopup="dialog"
-            aria-controls="experience-overlay"
-          >
-            <span class="dot" aria-hidden="true" />
-            <span class="meta">
-              <span class="period">{role.period}</span>
-              <span class="title">{role.title}</span>
-              <span class="focus">{role.focus}</span>
-            </span>
-          </button>
+      groups.map((group) => (
+        <li class="company-group">
+          <div class="company-heading">
+            <img class="company-logo" src={group.logo} alt={`${group.company} logo`} width="40" height="40" loading="lazy" />
+            <span class="company-name">{group.company}</span>
+          </div>
+          <ol class="role-list">
+            {group.items.map(({ role, index }, roleIndex) => (
+              <li class:list={['role-node', { nested: roleIndex > 0 }]}>
+                <button
+                  type="button"
+                  class="timeline-marker"
+                  data-experience-open={index}
+                  aria-haspopup="dialog"
+                  aria-controls="experience-overlay"
+                >
+                  <span class="dot" aria-hidden="true" />
+                  <span class="meta">
+                    <span class="period">{role.period}</span>
+                    <span class="title">{role.title}</span>
+                    <span class="focus">{role.focus}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ol>
         </li>
       ))
     }
@@ -48,11 +72,23 @@ const roles = profile.experience;
     <button type="button" class="overlay-close" data-experience-close aria-label="Close experience details">
       <span aria-hidden="true">×</span>
     </button>
-    <p class="eyebrow">Experience</p>
+    <div class="overlay-brand">
+      <img id="experience-overlay-logo" class="overlay-logo" src="" alt="" width="48" height="48" />
+      <div>
+        <p class="eyebrow">Experience</p>
+        <p id="experience-overlay-company" class="overlay-company"></p>
+      </div>
+    </div>
     <h3 id="experience-overlay-title"></h3>
     {
       roles.map((role, index) => (
-        <article class="overlay-panel" data-experience-panel={index} hidden>
+        <article
+          class="overlay-panel"
+          data-experience-panel={index}
+          data-company={role.company}
+          data-logo={role.logo}
+          hidden
+        >
           <p class="period">{role.period}</p>
           <p class="focus">{role.focus}</p>
           <ul>
@@ -86,17 +122,55 @@ const roles = profile.experience;
     margin-bottom: 0;
   }
 
-  .timeline-track {
+  .company-list,
+  .role-list {
     list-style: none;
     margin: 0;
-    padding: 0.25rem 0 0.25rem 0.85rem;
-    border-left: 2px solid rgba(13, 115, 119, 0.28);
-    display: grid;
-    gap: 0.85rem;
+    padding: 0;
   }
 
-  .timeline-node {
-    position: relative;
+  .company-list {
+    display: grid;
+    gap: 1.35rem;
+  }
+
+  .company-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .company-logo {
+    width: 2.5rem;
+    height: 2.5rem;
+    object-fit: contain;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-highlight);
+    padding: 0.2rem;
+  }
+
+  .company-name {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .role-list {
+    padding-left: 0.85rem;
+    border-left: 2px solid rgba(13, 115, 119, 0.28);
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .role-node.nested {
+    margin-left: 1.35rem;
+    padding-left: 0.85rem;
+    border-left: 2px dashed rgba(13, 115, 119, 0.22);
   }
 
   .timeline-marker {
@@ -118,6 +192,10 @@ const roles = profile.experience;
     backdrop-filter: blur(14px) saturate(160%);
     -webkit-backdrop-filter: blur(14px) saturate(160%);
     transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease);
+  }
+
+  .role-node.nested .timeline-marker {
+    margin-left: -1.45rem;
   }
 
   .timeline-marker:hover,
@@ -230,6 +308,32 @@ const roles = profile.experience;
     outline: none;
   }
 
+  .overlay-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.65rem;
+    padding-right: 2rem;
+  }
+
+  .overlay-logo {
+    width: 3rem;
+    height: 3rem;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid var(--glass-border);
+    padding: 0.25rem;
+  }
+
+  .overlay-company {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
   #experience-overlay-title {
     margin: 0 2rem 0.75rem 0;
     font-size: clamp(1.25rem, 3vw, 1.6rem);
@@ -257,6 +361,13 @@ const roles = profile.experience;
   .overlay-panel[hidden] {
     display: none;
   }
+
+  @media (max-width: 700px) {
+    .role-node.nested {
+      margin-left: 0.75rem;
+      padding-left: 0.55rem;
+    }
+  }
 </style>
 
 <script>
@@ -268,19 +379,33 @@ const roles = profile.experience;
     const panels = Array.from(overlay.querySelectorAll('[data-experience-panel]'));
     const openers = Array.from(document.querySelectorAll('[data-experience-open]'));
     const closers = Array.from(overlay.querySelectorAll('[data-experience-close]'));
+    const title = overlay.querySelector('#experience-overlay-title');
+    const companyEl = overlay.querySelector('#experience-overlay-company');
+    const logoEl = overlay.querySelector('#experience-overlay-logo');
     let lastFocus = null;
 
-    const title = overlay.querySelector('#experience-overlay-title');
     const titles = openers.map((opener) => {
       const metaTitle = opener.querySelector('.title');
       return metaTitle?.textContent?.trim() || 'Experience';
     });
 
     function openPanel(index) {
+      let activePanel = null;
       panels.forEach((panel) => {
-        panel.hidden = panel.getAttribute('data-experience-panel') !== String(index);
+        const match = panel.getAttribute('data-experience-panel') === String(index);
+        panel.hidden = !match;
+        if (match) activePanel = panel;
       });
       if (title) title.textContent = titles[Number(index)] || 'Experience';
+      if (activePanel) {
+        if (companyEl) companyEl.textContent = activePanel.getAttribute('data-company') || '';
+        if (logoEl instanceof HTMLImageElement) {
+          const logo = activePanel.getAttribute('data-logo') || '';
+          const company = activePanel.getAttribute('data-company') || 'Company';
+          logoEl.src = logo;
+          logoEl.alt = `${company} logo`;
+        }
+      }
       lastFocus = document.activeElement;
       overlay.hidden = false;
       document.body.style.overflow = 'hidden';

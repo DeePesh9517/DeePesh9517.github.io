@@ -1,35 +1,94 @@
 ---
 import Page from '../layouts/Page.astro';
 import { profile } from '../data/profile';
+
+const roles = profile.experience;
+const groups = roles.reduce<
+  { company: string; logo: string; items: (typeof roles)[number][] }[]
+>((acc, role) => {
+  const last = acc[acc.length - 1];
+  if (last && last.company === role.company) {
+    last.items.push(role);
+  } else {
+    acc.push({ company: role.company, logo: role.logo, items: [role] });
+  }
+  return acc;
+}, []);
 ---
 
 <Page title="Experience" description="Roles and outcomes across AI, ML and engineering leadership.">
   <div class="panel fade-up">
     <p class="eyebrow">Experience</p>
     <h1>Where the work happened</h1>
-    <p class="muted">Titles and outcomes only. Employer names are intentionally left out of this public portfolio.</p>
+    <p class="muted">Roles grouped by company, with outcomes from each position.</p>
   </div>
 
-  <div class="timeline section">
+  <div class="section company-stack">
     {
-      profile.experience.map((role) => (
-        <article class="timeline-item">
-          <h2>{role.title}</h2>
-          <p class="muted">
-            {role.period} · {role.focus}
-          </p>
-          <ul>
-            {role.bullets.map((bullet) => (
-              <li>{bullet}</li>
+      groups.map((group) => (
+        <section class="company-block panel">
+          <div class="company-heading">
+            <img class="company-logo" src={group.logo} alt={`${group.company} logo`} width="44" height="44" loading="lazy" />
+            <h2>{group.company}</h2>
+          </div>
+          <div class="role-stack">
+            {group.items.map((role, index) => (
+              <article class:list={['timeline-item', { nested: index > 0 }]}>
+                <h3>{role.title}</h3>
+                <p class="muted">
+                  {role.period} · {role.focus}
+                </p>
+                <ul>
+                  {role.bullets.map((bullet) => (
+                    <li>{bullet}</li>
+                  ))}
+                </ul>
+              </article>
             ))}
-          </ul>
-        </article>
+          </div>
+        </section>
       ))
     }
   </div>
 </Page>
 
 <style>
+  .company-stack {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .company-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .company-heading h2 {
+    margin: 0;
+  }
+
+  .company-logo {
+    width: 2.75rem;
+    height: 2.75rem;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid var(--glass-border);
+    padding: 0.2rem;
+  }
+
+  .role-stack {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .nested {
+    margin-left: 1.5rem;
+    border-left: 2px dashed rgba(13, 115, 119, 0.25);
+  }
+
   ul {
     margin: 0.75rem 0 0;
     padding-left: 1.15rem;
@@ -37,5 +96,11 @@ import { profile } from '../data/profile';
 
   li + li {
     margin-top: 0.45rem;
+  }
+
+  @media (max-width: 700px) {
+    .nested {
+      margin-left: 0.75rem;
+    }
   }
 </style>

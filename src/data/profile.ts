@@ -20,6 +20,8 @@ export const profile = {
   experience: [
     {
       title: "Technical Team Lead",
+      company: "ACL Digital",
+      logo: "/logos/acl-digital.png",
       period: "Nov 2024 – Present",
       focus: "Agentic systems, RAG, enterprise automation",
       bullets: [
@@ -31,6 +33,8 @@ export const profile = {
     },
     {
       title: "Associate Manager, AI & Analytics",
+      company: "Tredence",
+      logo: "/logos/tredence.png",
       period: "Sep 2022 – Sep 2024",
       focus: "MLOps, production ML, security analytics",
       bullets: [
@@ -40,6 +44,8 @@ export const profile = {
     },
     {
       title: "Junior Manager, Applied ML",
+      company: "Tredence",
+      logo: "/logos/tredence.png",
       period: "Apr 2020 – Sep 2022",
       focus: "Computer vision, NLP, applied research to production",
       bullets: [
@@ -50,6 +56,8 @@ export const profile = {
     },
     {
       title: "Senior Developer, Computer Vision & ML",
+      company: "Sparshik Technologies",
+      logo: "/logos/sparshik.png",
       period: "Mar 2019 – Mar 2020",
       focus: "OCR, vision systems, data pipelines",
       bullets: [
@@ -60,6 +68,8 @@ export const profile = {
     },
     {
       title: "Data Scientist",
+      company: "TextMercato Solutions",
+      logo: "/logos/textmercato.png",
       period: "Nov 2017 – Sep 2018",
       focus: "Ecommerce data and image classification",
       bullets: [
