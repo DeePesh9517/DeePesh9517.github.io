@@ -49,7 +49,11 @@ function emphasize(text: string) {
                 >
                   <span class="dot" aria-hidden="true" />
                   <span class="meta">
-                    <span class="period">{role.period}</span>
+                    <span class="period">
+                      {role.period}
+                      <span class="sep" aria-hidden="true">·</span>
+                      {role.location}
+                    </span>
                     <span class="title">{role.title}</span>
                     <span class="focus">{role.focus}</span>
                   </span>
@@ -274,6 +278,11 @@ function emphasize(text: string) {
     color: var(--muted);
     font-weight: 700;
     margin: 0;
+  }
+
+  .period .sep {
+    margin: 0 0.35rem;
+    opacity: 0.7;
   }
 
   .title {

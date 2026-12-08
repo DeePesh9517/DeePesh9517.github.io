@@ -68,7 +68,7 @@ export const profile = {
       title: "Associate Manager, AI & Analytics",
       company: "Tredence",
       logo: "/logos/tredence.png",
-      location: "Bengaluru, India",
+      location: "Bangalore, India",
       period: "Sep 2022 – Sep 2024",
       focus: "MLOps, production ML, security analytics",
       summary:
@@ -103,7 +103,7 @@ export const profile = {
       title: "Junior Manager, Applied ML",
       company: "Tredence",
       logo: "/logos/tredence.png",
-      location: "Bengaluru, India",
+      location: "Bangalore, India",
       period: "Apr 2020 – Sep 2022",
       focus: "Computer vision, NLP, applied research to production",
       summary:
@@ -139,7 +139,7 @@ export const profile = {
       title: "Senior Developer, Computer Vision & ML",
       company: "Sparshik Technologies",
       logo: "/logos/sparshik.png",
-      location: "Bengaluru, India",
+      location: "Bangalore, India",
       period: "Mar 2019 – Mar 2020",
       focus: "OCR, vision systems, data pipelines",
       summary:
@@ -174,7 +174,7 @@ export const profile = {
       title: "Data Scientist",
       company: "TextMercato Solutions",
       logo: "/logos/textmercato.png",
-      location: "Bengaluru, India",
+      location: "Bangalore, India",
       period: "Nov 2017 – Sep 2018",
       focus: "Ecommerce data and image classification",
       summary:
