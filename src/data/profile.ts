@@ -1,6 +1,8 @@
 export const profile = {
   name: "Deepesh Kothari",
   headline: "Engineering Lead & AI Architect",
+  yearsExperience: "8+",
+  yearsGenAI: "6+",
   tagline:
     "I build production AI systems and share the patterns behind them: agents, RAG, computer vision, and MLOps.",
   location: "Pune, India",
